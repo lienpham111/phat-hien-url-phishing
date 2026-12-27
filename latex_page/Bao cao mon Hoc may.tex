@@ -1,0 +1,1658 @@
+% =====================================================================
+%  BÁO CÁO TIỂU LUẬN HỌC PHẦN HỌC MÁY
+%  Đề tài: Phát hiện URL lừa đảo (phishing) - Nhóm 03
+%  ---------------------------------------------------------------------
+%  Biên dịch bằng XeLaTeX, chạy 3 lần để cập nhật mục lục và tham chiếu.
+%  Trên Overleaf: Menu > Compiler > XeLaTeX.
+%  Trên máy:      latexmk -xelatex "Bao cao mon Hoc may.tex"
+%  Hình ảnh đặt trong thư mục images/ cùng cấp với tệp này.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% =====================================================================
+%  (A) THÔNG TIN BÁO CÁO
+% =====================================================================
+\newcommand{\truong}{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
+\newcommand{\khoa}{KHOA CÔNG NGHỆ THÔNG TIN}
+\newcommand{\loaibaocao}{BÁO CÁO TIỂU LUẬN}
+\newcommand{\hocphan}{HỌC PHẦN HỌC MÁY}
+\newcommand{\tendetai}{PHÁT HIỆN URL LỪA ĐẢO (PHISHING)}
+\newcommand{\giangvien}{Nguyễn Tuấn Anh}
+\newcommand{\nhom}{NHÓM 03}
+\newcommand{\svAten}{Nguyễn Văn Minh}
+\newcommand{\svBten}{Phạm Thị Bích Liên}
+\newcommand{\svCten}{Nguyễn Văn Chỉnh}
+\newcommand{\diadiem}{Thái Nguyên}
+
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{amsmath}
+\usepackage{txfonts}                       % công thức toán kiểu Times
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[vietnamese,provide=*]{babel}
+\usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=3cm,footskip=1.2cm]{geometry}   % lề theo mẫu báo cáo
+\usepackage{setspace}
+\setstretch{1.436}                         % giãn dòng 1,5 của Word với chữ 13pt
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,unicode]{hyperref}
+\Urlmuskip=0mu\relax                                         % không giãn chữ trong URL
+\makeatletter\g@addto@macro\UrlSpecials{}\def\UrlBreaks{\do\/\do\-\do\+}\def\UrlBigBreaks{\do\/}\makeatother
+\urlstyle{same}
+\hypersetup{pdftitle={Phát hiện URL lừa đảo (phishing)},pdfauthor={Nhóm 03},pdfsubject={Báo cáo tiểu luận học phần Học máy}}
+
+% ---------- màu ----------
+\definecolor{cblue}{HTML}{257DE0}
+\definecolor{corange}{HTML}{F47230}
+\definecolor{cgreen}{HTML}{008A17}
+\definecolor{cred}{HTML}{EC4647}
+\definecolor{cviolet}{HTML}{6A4CE2}
+\definecolor{cink}{HTML}{333333}
+\definecolor{cmuted}{HTML}{666666}
+
+% ---------- đoạn văn ----------
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt plus 0.5pt minus 0.5pt}
+\emergencystretch=2.5em
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{2pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}}
+\setlist[itemize]{label=\textbullet,leftmargin=1.6cm,labelsep=0.35cm,itemsep=2pt,topsep=0pt,parsep=0pt,beginpenalty=10000}
+\setlist[enumerate]{leftmargin=1.6cm,labelsep=0.25cm,itemsep=2pt,topsep=0pt,parsep=0pt,beginpenalty=10000}
+
+% ---------- tiêu đề ----------
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% khoảng cách dòng đã tính cả hệ số giãn 1,436: 16,9 -> 24,2pt; 12,2 -> 17,5pt; 11,3 -> 16,2pt
+\titleformat{\chapter}[block]{\centering\bfseries\fontsize{14}{16.9}\selectfont}{}{0pt}{}
+\titleformat{name=\chapter,numberless}[block]{\centering\bfseries\fontsize{14}{16.9}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-24pt}{6pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{-24pt}{6pt}
+\titleformat{\section}{\bfseries\fontsize{14}{12.2}\selectfont}{\thesection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{8pt}{-6pt}
+\titleformat{\subsection}{\bfseries\itshape\fontsize{13}{11.3}\selectfont}{\thesubsection.}{0.3em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{-6pt}
+\makeatletter                                                          % hai tiêu đề liền nhau: thêm khoảng cách như mẫu
+\let\goctieudemuc\section \renewcommand{\section}{\par\if@nobreak\nobreak\vskip 6pt\fi\goctieudemuc}
+\let\goctieudecon\subsection \renewcommand{\subsection}{\par\if@nobreak\nobreak\vskip 8pt\fi\goctieudecon}
+\makeatother
+
+\newcommand{\mychapter}[2]{\chapter*{CHƯƠNG \number\numexpr\value{chapter}+1\relax. #1}\refstepcounter{chapter}\setcounter{section}{0}\setcounter{figure}{0}\setcounter{equation}{0}%
+  \addcontentsline{toc}{chapter}{CHƯƠNG \thechapter. #2}}
+\newcommand{\dongcham}[1]{\foreach \i in {1,...,#1}{\noindent\makebox[\linewidth]{\dotfill}\par}}   % dòng chấm ở trang nhận xét
+\newcommand{\unnumberedchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\mysection}[1]{\par{\bfseries\phantomsection\addcontentsline{toc}{section}{#1}#1\par}\nopagebreak}   % đề mục trong Mở đầu, Kết luận
+
+% ---------- hình, bảng ----------
+\counterwithout{table}{chapter}
+\captionsetup{labelsep=colon,justification=centering,font={it,stretch=1.0},labelfont=it}
+\captionsetup[table]{skip=6pt,position=top}
+\captionsetup[figure]{skip=6pt,belowskip=-6pt}
+\setlength{\textfloatsep}{18pt plus 2pt minus 3pt}
+\setlength{\floatsep}{18pt plus 2pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 4pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.88}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\tabcolsep}{4pt}
+\setlength{\arrayrulewidth}{0.5pt}
+\newlength{\Trh}                                                    % chiều cao một hàng một dòng
+\newcommand{\Tfont}{\fontsize{11}{13.2}\selectfont\setlength{\Trh}{16.2pt}\renewcommand{\arraystretch}{1.227}}   % bảng thường
+\newcommand{\Tsmall}{\fontsize{10}{12}\selectfont\setlength{\Trh}{14.8pt}\renewcommand{\arraystretch}{1.233}}     % bảng nhiều cột
+\newcommand{\Tup}{\rule{0pt}{0.7\Trh}}\newcommand{\Tdn}{\rule[-0.3\Trh]{0pt}{0.3\Trh}}                            % khoảng thở trên, dưới của ô
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\Tup}m{#1}<{\Tdn}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\Tup}m{#1}<{\Tdn}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\Tup}m{#1}<{\Tdn}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\figlab}[1]{{\fontsize{11}{13.2}\selectfont #1}}                               % nhãn (a), (b) dưới hình
+\newcommand{\Tnote}[1]{\par\vspace{3pt}{\fontsize{10}{12.4}\selectfont\raggedright #1\par}}
+
+\addto\captionsvietnamese{%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG}}
+
+% ---------- mục lục ----------
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\bfseries\fontsize{14}{18}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{18}\selectfont}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{18}\selectfont}
+\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{-10pt}
+\setlength{\cftaftertoctitleskip}{14pt}
+\setlength{\cftbeforeloftitleskip}{-11.5pt}
+\setlength{\cftafterloftitleskip}{17pt}
+\setlength{\cftbeforelottitleskip}{-11.5pt}
+\setlength{\cftafterlottitleskip}{17pt}
+\renewcommand{\cftchapfont}{\bfseries}\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftsecfont}{\bfseries}\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftdotsep}{0.3}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\bfseries\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{5pt}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\setlength{\cftchapnumwidth}{0pt}
+\setlength{\cftsecindent}{0.39cm}
+\setlength{\cftsubsecindent}{0.78cm}
+\setlength{\cftsecnumwidth}{23pt}
+\setlength{\cftsubsecnumwidth}{33pt}
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cftfigaftersnum}{:}
+\setlength{\cftfignumwidth}{4em}
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cfttabpresnum}{Bảng }
+\renewcommand{\cfttabaftersnum}{:}
+\setlength{\cfttabnumwidth}{4em}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftbeforefigskip}{0pt}
+\setlength{\cftbeforetabskip}{0pt}
+
+\makeatletter
+\renewcommand{\numberline}[1]{\@cftbsnum #1\@cftasnum\nobreakspace}                       % số mục rồi đến tên, cách một dấu cách như mẫu
+\renewcommand{\cftchapfillnum}[1]{{\cftchapleader}\nobreak{\cftchappagefont #1}\par}         % dấu chấm dẫn chạy sát số trang
+\renewcommand{\cftsecfillnum}[1]{{\cftsecleader}\nobreak{\cftsecpagefont #1}\par}
+\renewcommand{\cftsubsecfillnum}[1]{{\cftsubsecleader}\nobreak{\cftsubsecpagefont #1}\par}
+\renewcommand{\cftfigfillnum}[1]{{\cftfigleader}\nobreak{\cftfigpagefont #1}\par}
+\renewcommand{\cfttabfillnum}[1]{{\cfttableader}\nobreak{\cfttabpagefont #1}\par}
+\makeatother
+
+% ---------- tài liệu tham khảo ----------
+\renewcommand{\bibsection}{}
+\renewcommand{\bibnumfmt}[1]{[#1]}
+\makeatletter
+\renewcommand{\NAT@bibsetnum}[1]{\setlength{\labelsep}{0.2cm}\setlength{\labelwidth}{1.07cm}\setlength{\leftmargin}{1.27cm}%
+  \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\renewcommand{\makelabel}[1]{##1\hfill}}
+\makeatother
+\begin{document}
+
+% ============================ TRANG BÌA ============================
+\begin{titlepage}
+\setstretch{1.1}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=3pt] ([xshift=2.2cm,yshift=-2.05cm]current page.north west) rectangle ([xshift=-2.2cm,yshift=2.4cm]current page.south east);
+  \draw[line width=1pt] ([xshift=2.32cm,yshift=-2.17cm]current page.north west) rectangle ([xshift=-2.32cm,yshift=2.52cm]current page.south east);
+\end{tikzpicture}
+\begin{center}
+\setstretch{1.1}
+\vspace*{8pt}
+{\fontsize{13}{17}\selectfont \truong\\
+\textbf{\khoa}\par}
+\vspace{-4pt}\rule{7cm}{0.75pt}\par
+\vspace{1.0cm}
+\includegraphics[width=4cm]{logo.png}\par
+\vspace{1.1cm}
+{\color{red!85!black}\bfseries\fontsize{26}{33}\selectfont \loaibaocao\par
+\fontsize{22}{30}\selectfont \hocphan\par}
+\end{center}
+\vspace{0.9cm}
+\hspace*{2cm}{\bfseries\itshape\underline{Đề tài:}}\par
+\vspace{4pt}
+{\centering\fontsize{14}{20}\selectfont\bfseries \tendetai\par}
+\vspace{1.7cm}
+\noindent\hspace*{4cm}\begin{minipage}{11.8cm}
+\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{0pt}
+\begin{tabular}{@{}>{\bfseries\fontsize{14}{18}\selectfont}p{4.8cm}>{\bfseries}l@{}}
+Tên nhóm: & {\fontsize{14}{18}\selectfont\color{cblue!90!black}\nhom}\\
+Sinh viên thực hiện: & \svAten\\
+ & \svBten\\
+ & \svCten\\
+Giáo viên hướng dẫn: & {\fontsize{14}{18}\selectfont TS. \giangvien}
+\end{tabular}
+\end{minipage}
+\vfill
+{\centering\fontsize{14}{18}\selectfont\bfseries THÁI NGUYÊN, NĂM 2026\par}
+\vspace{1.0cm}
+\end{titlepage}
+
+% ============================ NHẬN XÉT ============================
+\pagenumbering{gobble}
+\chapter*{NHẬN XÉT CỦA GIẢNG VIÊN}
+{\setlength{\parskip}{2pt}
+\noindent\textbf{1. Về hình thức và bố cục báo cáo:}\par\dongcham{3}\vspace{4pt}
+\noindent\textbf{2. Về nội dung và kết quả thực hiện:}\par\dongcham{4}\vspace{4pt}
+\noindent\textbf{3. Về tinh thần, thái độ làm việc của nhóm:}\par\dongcham{3}\vspace{4pt}
+\noindent\textbf{4. Điểm đánh giá:}\par}
+\vspace{2pt}
+\begin{center}
+\setlength{\tabcolsep}{4pt}\setlength{\Trh}{22pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{|C{1cm}|L{6.4cm}|C{2.8cm}|C{3.8cm}|}
+\hline
+\textbf{STT} & \centering\textbf{Họ và tên sinh viên} & \textbf{Điểm số} & \textbf{Điểm chữ}\\\hline
+1 & \svAten & & \\\hline
+2 & \svBten & & \\\hline
+3 & \svCten & & \\\hline
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\hfill\begin{minipage}{0.45\textwidth}
+\centering
+\textit{\diadiem, ngày … tháng … năm …}\\
+\textbf{Giảng viên}\\
+\textit{(Ký và ghi rõ họ tên)}\\[1.6cm]
+\giangvien
+\end{minipage}
+
+% ============================ LỜI CẢM ƠN ============================
+\clearpage
+\pagenumbering{arabic}                                         % đánh số trang từ Lời cam đoan
+\unnumberedchapter{LỜI CAM ĐOAN}
+Chúng em xin cam đoan báo cáo tiểu luận “\textit{\tendetai}” là kết quả làm việc của nhóm dưới sự hướng dẫn của giảng viên \giangvien. Các số liệu, kết quả thực nghiệm trình bày trong báo cáo là trung thực, được tạo ra từ mã nguồn của nhóm và có thể chạy lại được. Mọi tài liệu, mã nguồn, dữ liệu tham khảo đều được trích dẫn đầy đủ trong danh mục tài liệu tham khảo.
+
+Trong quá trình thực hiện báo cáo, nhóm có sử dụng công cụ AI Claude (Anthropic) để hỗ trợ soạn thảo, chỉnh sửa nội dung, trình bày báo cáo và đối chiếu số liệu với kết quả trong notebook thực nghiệm. Các số liệu trong báo cáo được lấy từ kết quả chạy thực nghiệm của nhóm trên Kaggle, không do AI tạo ra. Nhóm đã đọc, kiểm tra lại toàn bộ nội dung và chịu trách nhiệm về báo cáo.
+
+Nếu phát hiện có bất kỳ sự gian lận nào, chúng em xin hoàn toàn chịu trách nhiệm trước giảng viên và nhà trường.
+
+\vspace{0.6cm}
+\hfill\begin{minipage}{0.74\textwidth}
+\centering
+\textit{\diadiem, ngày … tháng … năm …}\\
+\textbf{Sinh viên thực hiện}\\
+\textit{(Ký và ghi rõ họ tên)}\\[2cm]
+\svBten
+\end{minipage}
+
+\clearpage
+\unnumberedchapter{LỜI CẢM ƠN}
+Nhóm chúng em xin gửi lời cảm ơn chân thành tới \textbf{TS. \giangvien}, giảng viên giảng dạy học phần Học máy, Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU). Thầy đã tận tình hướng dẫn, định hướng phương pháp làm việc khoa học và góp ý chi tiết về cách thiết kế quy trình học máy chống rò rỉ dữ liệu.
+
+Nhóm cũng xin gửi lời cảm ơn tới Ban Giám hiệu nhà trường cùng quý thầy cô Khoa Công nghệ Thông tin đã tạo điều kiện học tập thuận lợi để nhóm hoàn thành báo cáo tiểu luận. Nhóm rất mong nhận được ý kiến nhận xét, đóng góp của thầy để tiếp tục hoàn thiện kiến thức trong thời gian tới.
+\begin{flushright}\textbf{Nhóm sinh viên thực hiện}\end{flushright}
+
+\vspace{10pt}
+\phantomsection\addcontentsline{toc}{chapter}{BẢNG PHÂN CÔNG NHIỆM VỤ}
+{\centering\bfseries\fontsize{14}{21}\selectfont BẢNG PHÂN CÔNG NHIỆM VỤ\par}
+\vspace{2pt}
+{\setstretch{1}\centering\fontsize{12}{15.6}\selectfont\setlength{\Trh}{20pt}
+\begin{tabular}{|C{0.95cm}|L{2.9cm}|L{10.1cm}|C{1.75cm}|}
+\hline
+\textbf{STT} & \centering\textbf{Họ và tên} & \centering\textbf{Nhiệm vụ phụ trách} & \textbf{Hoàn thành}\\\hline
+1 & \svAten & Lập kế hoạch và thiết kế quy trình thực hiện đề tài\newline Xây dựng bộ đặc điểm nhận dạng URL, chia dữ liệu\newline Xây dựng mô hình kết hợp từ các mô hình của nhóm\newline Đánh giá khả năng nhận diện các trang web mới & 100\%\\\hline
+2 & \svBten & Nghiên cứu các hình thức lừa đảo trực tuyến\newline Thu thập, làm sạch và thống kê dữ liệu\newline Huấn luyện và so sánh ba mô hình học máy\newline Phân tích đặc điểm quan trọng của URL lừa đảo & 100\%\\\hline
+3 & \svCten & Xử lý chuỗi ký tự của URL làm dữ liệu đầu vào\newline Huấn luyện các mô hình học máy còn lại\newline Kiểm tra độ ổn định và phân tích các lỗi dự đoán\newline Xây dựng và chạy thử chương trình kiểm tra URL & 100\%\\\hline
+\end{tabular}\par}
+
+% ============================ MỤC LỤC ============================
+\clearpage
+{\setstretch{1}\setlength{\parskip}{0pt}
+\begingroup\fontsize{13}{16.2}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+\fontsize{13}{18}\selectfont
+\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC HÌNH ẢNH}
+\listoffigures
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC BẢNG}
+\listoftables}
+
+% ============================ TỪ VIẾT TẮT ============================
+\clearpage
+\unnumberedchapter{DANH MỤC TỪ VIẾT TẮT}
+{\setstretch{1}\centering\fontsize{12}{15}\selectfont\setlength{\Trh}{20pt}
+\begin{tabular}{|C{1.2cm}|C{2.6cm}|L{12.2cm}|}
+\hline
+\textbf{STT} & \textbf{Viết tắt} & \centering\arraybackslash\textbf{Ý nghĩa đầy đủ}\\\hline
+1 & AP & Average Precision – Độ chính xác trung bình (diện tích dưới đường Precision–Recall)\\\hline
+2 & API & Application Programming Interface – Giao diện lập trình ứng dụng\\\hline
+3 & AUC & Area Under the Curve – Diện tích dưới đường cong\\\hline
+4 & BEC & Business Email Compromise – Giả mạo thư điện tử doanh nghiệp\\\hline
+5 & CV & Cross-Validation – Kiểm định chéo\\\hline
+6 & DNS & Domain Name System – Hệ thống tên miền\\\hline
+7 & FN / FP & False Negative / False Positive – Âm tính giả / Dương tính giả\\\hline
+8 & FNR / FPR & False Negative Rate / False Positive Rate – Tỉ lệ bỏ sót / Tỉ lệ báo nhầm\\\hline
+9 & HTML & HyperText Markup Language – Ngôn ngữ đánh dấu siêu văn bản\\\hline
+10 & HTTPS & Hypertext Transfer Protocol Secure – Giao thức truyền tải siêu văn bản bảo mật\\\hline
+11 & IP & Internet Protocol – Giao thức Internet\\\hline
+12 & LR & Logistic Regression – Hồi quy Logistic\\\hline
+13 & MCC & Matthews Correlation Coefficient – Hệ số tương quan Matthews\\\hline
+14 & ML & Machine Learning – Học máy\\\hline
+15 & NB & Naive Bayes – Bộ phân loại Bayes ngây thơ\\\hline
+16 & OTP & One-Time Password – Mật khẩu dùng một lần\\\hline
+17 & PSL & Public Suffix List – Danh sách hậu tố tên miền công cộng\\\hline
+18 & RF & Random Forest – Rừng ngẫu nhiên\\\hline
+19 & ROC & Receiver Operating Characteristic – Đường cong đặc trưng hoạt động của bộ phân loại\\\hline
+20 & SVM & Support Vector Machine – Máy vector hỗ trợ\\\hline
+21 & TF-IDF & Term Frequency – Inverse Document Frequency – Trọng số tần suất từ và nghịch đảo tần suất văn bản\\\hline
+22 & TN / TP & True Negative / True Positive – Âm tính thật / Dương tính thật\\\hline
+23 & URL & Uniform Resource Locator – Định vị tài nguyên thống nhất\\\hline
+24 & XGBoost & eXtreme Gradient Boosting – Thuật toán tăng cường gradient XGBoost\\\hline
+\end{tabular}\par}
+
+% ============================ MỞ ĐẦU ============================
+\clearpage
+\unnumberedchapter{MỞ ĐẦU}
+\mysection{1. Lý do chọn đề tài}
+Lừa đảo trực tuyến (phishing) là hình thức tấn công trong đó kẻ tấn công giả mạo một tổ chức hoặc cá nhân đáng tin cậy nhằm chiếm đoạt thông tin đăng nhập, dữ liệu tài chính và thông tin cá nhân của người dùng. Liên kết giả mạo được phát tán qua nhiều kênh như thư điện tử, tin nhắn, mạng xã hội và mã QR, trong đó phần lớn dẫn người dùng tới trang giả mạo thông qua một địa chỉ URL. Vì vậy, phân tích chuỗi URL cho phép đưa ra cảnh báo sớm, trước khi trình duyệt tải nội dung trang web.
+
+Biện pháp phòng vệ phổ biến là danh sách đen, trong đó địa chỉ truy cập được đối chiếu với tập các địa chỉ độc hại đã được ghi nhận. Phương pháp này có tốc độ xử lý cao nhưng không nhận diện được các địa chỉ mới đăng ký. Học máy (Machine Learning – ML) khắc phục hạn chế này bằng cách học quy luật thống kê từ dữ liệu đã gán nhãn để dự đoán cho những URL chưa từng xuất hiện.
+
+Tuy nhiên, kết quả cao trên các bộ dữ liệu công khai chưa chắc phản ánh đúng khả năng phát hiện phishing trong thực tế. Theo thống kê của đề tài, toàn bộ URL hợp pháp trong bộ PhiUSIIL \cite{prasad2024,prasaddata} là địa chỉ trang chủ sử dụng giao thức \textit{https}; trong bộ Mendeley \cite{kaitholikkal2024}, gần như toàn bộ URL hợp pháp sử dụng \textit{https}, còn tỉ lệ này ở URL phishing chỉ là 6,24\%. Mô hình có thể đạt điểm số rất cao nhờ khai thác những khác biệt hình thức này thay vì nhận diện đặc điểm của hành vi lừa đảo. Do đó, đề tài tập trung đánh giá khả năng tổng quát hóa của mô hình đối với các tên miền chưa xuất hiện trong quá trình huấn luyện.
+
+Về thực tiễn, kết quả của đề tài là cơ sở để xây dựng lớp cảnh báo sớm cho người dùng. Về khoa học, đề tài làm rõ ảnh hưởng của cách thu thập dữ liệu đến kết quả đánh giá mô hình.
+
+\mysection{2. Mục tiêu và nhiệm vụ}
+Mục tiêu của đề tài \textit{“Phát hiện URL lừa đảo (phishing)”} là xây dựng, đánh giá và triển khai một hệ thống nhận diện URL phishing chỉ dựa trên chuỗi URL. Đề tài thực hiện bốn nhiệm vụ:
+\begin{enumerate}[label=\arabic*.]
+\item Nghiên cứu các hình thức tấn công lừa đảo trực tuyến và các nhóm đặc trưng của URL, gồm độ dài, ký tự đặc biệt, tên miền con, địa chỉ IP và từ khóa nhạy cảm;
+\item Chuẩn bị dữ liệu từ bộ PhiUSIIL Phishing URL (UCI) và một tập URL lành tính, độc hại công khai (Mendeley); xây dựng đặc trưng từ vựng và đặc trưng n-gram ký tự;
+\item Huấn luyện và so sánh các thuật toán Logistic Regression, Random Forest, XGBoost và Naive Bayes, bổ sung Linear SVM, Stacking và hai mô hình cơ sở để đối chiếu; đánh giá khả năng tổng quát hóa với các tên miền chưa có trong tập huấn luyện;
+\item Đánh giá mô hình bằng Precision, Recall, F1 và ROC-AUC; phân tích các đặc trưng quan trọng và triển khai mô hình kiểm tra URL.
+\end{enumerate}
+
+\mysection{3. Đối tượng và phạm vi nghiên cứu}
+Đối tượng nghiên cứu là chuỗi URL kèm nhãn hợp pháp hoặc phishing trong hai bộ dữ liệu PhiUSIIL và Mendeley, cùng các thuật toán phân loại nhị phân học từ đặc trưng từ vựng và đặc trưng n-gram ký tự. Về phạm vi, chuỗi URL là đầu vào duy nhất của hệ thống; đề tài không truy cập, không tải và không phân tích nội dung trang web.
+
+\mysection{4. Phương pháp thực hiện}
+Đề tài sử dụng ba phương pháp nghiên cứu:
+\begin{itemize}
+\item \textbf{Nghiên cứu tài liệu:} hệ thống hóa kiến thức về hình thức tấn công, cấu trúc URL và cơ sở toán học của các thuật toán.
+\item \textbf{Thực nghiệm:} áp dụng thống nhất quy trình chín bước, từ thu thập dữ liệu đến triển khai mô hình, cho hai bộ dữ liệu (Mục~\ref{sec:flow}).
+\item \textbf{So sánh, đối chứng:} so sánh các mô hình với mô hình cơ sở, giữa ba mức thông tin đầu vào và giữa hai bộ dữ liệu.
+\end{itemize}
+
+\mysection{5. Bố cục báo cáo}
+Nội dung chính của báo cáo được trình bày trong ba chương:
+\begin{itemize}
+\item \textbf{Chương 1} trình bày tổng quan về tấn công phishing, cấu trúc URL, hai bộ dữ liệu, cơ sở lý thuyết của các thuật toán học máy và các chỉ số đánh giá.
+\item \textbf{Chương 2} phát biểu bài toán, trình bày kiến trúc hệ thống, cách chuẩn bị dữ liệu, xây dựng đặc trưng, cấu hình mô hình và thiết kế chương trình kiểm tra URL.
+\item \textbf{Chương 3} trình bày quy trình thực nghiệm, phân tích dữ liệu, kết quả kiểm thử và kiểm định của các mô hình, phân tích lỗi và kết quả chạy chương trình kiểm tra URL.
+\end{itemize}
+
+% ============================ CHƯƠNG 1 ============================
+\mychapter{TỔNG QUAN VỀ TẤN CÔNG LỪA ĐẢO TRỰC TUYẾN VÀ HỌC MÁY PHÁT HIỆN URL PHISHING}{TỔNG QUAN VỀ TẤN CÔNG LỪA ĐẢO TRỰC TUYẾN VÀ HỌC\texorpdfstring{\protect\newline}{ }MÁY PHÁT HIỆN URL PHISHING}
+
+\section{Tấn công lừa đảo trực tuyến (phishing)}
+\subsection{Khái niệm, mức độ phổ biến và quy trình tấn công}
+Phishing là hình thức tấn công dựa trên kỹ nghệ xã hội (social engineering), trong đó kẻ tấn công giả danh một tổ chức hoặc cá nhân đáng tin cậy để người dùng cung cấp thông tin nhạy cảm như mật khẩu, mã OTP, số thẻ ngân hàng, hoặc cài đặt phần mềm độc hại. Khác với các hình thức tấn công khai thác lỗ hổng kỹ thuật, phishing khai thác yếu tố con người, do đó vẫn có thể thành công đối với những hệ thống đã được mã hóa và cập nhật đầy đủ.
+
+Theo khảo sát của Sahoo và cộng sự (2017), URL độc hại là phương tiện phát tán thư rác, phishing và mã khai thác tự động, gây thiệt hại hàng tỷ USD mỗi năm do mất tiền, lộ thông tin cá nhân và nhiễm phần mềm độc hại \cite{sahoo2017}. Một cuộc tấn công phishing qua liên kết thường gồm năm giai đoạn như trong Hình~\ref{fig:attack}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\fontsize{8}{10}\selectfont,
+  hd/.style={minimum width=2.62cm,minimum height=0.72cm,text=white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,align=center,inner sep=1pt},
+  bd/.style={minimum width=2.62cm,minimum height=1.62cm,align=center,text width=2.4cm,inner sep=2pt,fill=black!3,text=cink}]
+\foreach \i/\t/\c/\b in {0/1. Chuẩn bị/cblue/{Đăng ký tên miền, xây dựng trang giả mạo},1/2. Phát tán/cblue/{Gửi liên kết qua thư, tin nhắn, mạng xã hội, mã QR},2/3. Truy cập/cblue/{Người dùng mở liên kết theo nội dung thông điệp},3/4. Thu thập/cred/{Trang giả mạo ghi nhận mật khẩu, mã OTP, thông tin thẻ},4/5. Khai thác/cred/{Chiếm quyền tài khoản, giao dịch trái phép}}{
+  \node[hd,fill=\c] (h\i) at (\i*2.98,0) {\t};
+  \node[bd,anchor=north] (b\i) at (h\i.south) {\b};
+  \draw[\c,line width=0.6pt] (h\i.north west) rectangle (b\i.south east);}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,1,2,3} \draw[-{Latex[length=2mm]},cmuted,line width=0.8pt] ($(h\i.east)+(0.02,-0.8)$) -- ($(h\j.west)+(-0.02,-0.8)$);
+\node[draw=cgreen,line width=0.8pt,fill=cgreen!7,align=center,font=\sffamily\bfseries\fontsize{8.4}{10.4}\selectfont,text=cink,inner sep=5pt,below=0.75cm of b2] (p) {Thời điểm can thiệp của đề tài:\\kiểm tra chuỗi URL trước khi tải trang};
+\draw[-{Latex[length=2.2mm]},cgreen,line width=1pt] (p.north) -- (b2.south);
+\end{tikzpicture}
+\caption{Quy trình tấn công phishing qua liên kết và thời điểm can thiệp của đề tài}
+\label{fig:attack}
+\end{figure}
+
+Trong hai giai đoạn đầu, kẻ tấn công chuẩn bị hạ tầng và phát tán liên kết, người dùng chưa có thông tin để nhận biết nguy cơ. Từ giai đoạn thứ ba, người dùng tiếp xúc trực tiếp với URL. Nếu chuỗi URL được kiểm tra tại thời điểm này, việc thu thập và khai thác thông tin ở hai giai đoạn sau có thể được ngăn chặn. Đây là thời điểm can thiệp mà đề tài lựa chọn.
+
+\subsection{Các hình thức tấn công lừa đảo phổ biến}
+Các hình thức phishing được phân loại chủ yếu theo kênh phát tán và đối tượng bị tấn công. Bảng~\ref{tab:forms} tổng hợp mười một hình thức phổ biến cùng biểu hiện tương ứng trên URL.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Các hình thức lừa đảo trực tuyến phổ biến}\label{tab:forms}
+\begin{tabular}{|L{3.709cm}|L{2.436cm}|L{5.481cm}|L{4.152cm}|}
+\hline
+\centering\textbf{Hình thức} & \centering\textbf{Kênh phát tán} & \centering\textbf{Đặc điểm} & \centering\arraybackslash\textbf{Biểu hiện trên URL}\\\hline
+Phishing qua thư điện tử (email phishing) & Thư điện tử & Gửi số lượng lớn thư giả danh ngân hàng hoặc nhà cung cấp dịch vụ & Tên miền giả mạo, trang đăng nhập giả mạo\\\hline
+Phishing có chủ đích (spear phishing) & Thư điện tử, tin nhắn & Nội dung được cá nhân hóa cho một cá nhân hoặc tổ chức cụ thể & Tên miền tương tự tên miền của tổ chức liên quan\\\hline
+Tấn công cấp lãnh đạo (whaling) & Thư điện tử & Đối tượng là lãnh đạo hoặc người có thẩm quyền phê duyệt & Tên miền tương tự tên miền của đối tác\\\hline
+Giả mạo thư điện tử doanh nghiệp (BEC) & Thư điện tử & Giả mạo hoặc chiếm quyền hộp thư để yêu cầu chuyển tiền & Thường không kèm liên kết\\\hline
+Sao chép thư hợp pháp (clone phishing) & Thư điện tử & Sao chép thư hợp pháp, thay thế liên kết hoặc tệp đính kèm & Liên kết không thuộc tên miền gốc\\\hline
+Phishing qua tin nhắn (smishing) & SMS, ứng dụng nhắn tin & Thông báo giả mạo về tài khoản, bưu phẩm hoặc giải thưởng & Liên kết rút gọn, tên miền không phổ biến\\\hline
+Phishing qua cuộc gọi (vishing) & Cuộc gọi thoại & Giả danh nhân viên ngân hàng hoặc cơ quan chức năng & Địa chỉ giả mạo được cung cấp kèm cuộc gọi\\\hline
+Phishing qua mã QR (quishing) & Mã QR & Mã hóa liên kết dưới dạng hình ảnh, gây khó khăn cho bộ lọc thư & URL không hiển thị dưới dạng văn bản\\\hline
+Giả mạo bộ phận hỗ trợ (angler phishing) & Mạng xã hội & Giả mạo tài khoản chăm sóc khách hàng của doanh nghiệp & Liên kết hỗ trợ giả mạo\\\hline
+Phishing qua công cụ tìm kiếm & Kết quả tìm kiếm, quảng cáo & Đưa trang giả mạo lên vị trí đầu của kết quả tìm kiếm & Tên miền tương tự tên thương hiệu\\\hline
+Chuyển hướng tên miền (pharming) & DNS, thiết bị người dùng & Chuyển hướng tên miền hợp pháp tới máy chủ giả mạo & Không có biểu hiện bất thường\\\hline
+\end{tabular}
+\end{table}
+
+Phần lớn các hình thức trong Bảng~\ref{tab:forms} đều dẫn người dùng tới một URL do kẻ tấn công kiểm soát, vì vậy phân tích URL là hướng phát hiện có phạm vi áp dụng rộng. Hai trường hợp ngoại lệ là chuyển hướng tên miền, trong đó URL hiển thị vẫn hợp lệ, và giả mạo thư điện tử doanh nghiệp, thường không kèm liên kết. Hai hình thức này cần các biện pháp bổ sung như bảo vệ hệ thống DNS, xác thực thư điện tử và quy trình xác minh giao dịch.
+
+\subsection{Thủ thuật ngụy trang URL}
+\label{sec:tricks}
+Để URL giả mạo có hình thức tương tự URL hợp pháp, kẻ tấn công thường sử dụng ba nhóm thủ thuật:
+\begin{itemize}
+\item \textbf{Giả mạo tên thương hiệu:} đăng ký tên miền sai khác một vài ký tự so với tên gốc (typosquatting), ghép tên thương hiệu với các từ như \textit{secure}, \textit{login} (combosquatting), hoặc sử dụng ký tự quốc tế có hình dạng tương tự ký tự Latinh (homograph).
+\item \textbf{Che giấu tên miền thực:} đặt tên thương hiệu ở phần tên miền con, ví dụ \textit{login.paypal.secure-check.com} có tên miền đăng ký là \textit{secure-check.com}; sử dụng địa chỉ IP thay cho tên miền; chèn ký tự @ để phần đứng trước chỉ còn là thông tin người dùng; kéo dài URL bằng tham số và mã hóa phần trăm.
+\item \textbf{Lợi dụng dịch vụ của bên thứ ba:} sử dụng dịch vụ rút gọn liên kết, chuyển hướng mở hoặc nền tảng lưu trữ miễn phí đã có chứng chỉ \textit{https}. Trong bộ PhiUSIIL, toàn bộ 5.754 URL có hậu tố \textit{web.app}, 5.594 URL có hậu tố \textit{firebaseapp.com} và 2.882 URL có hậu tố \textit{repl.co} đều mang nhãn phishing.
+\end{itemize}
+
+Các thủ thuật này làm thay đổi những đại lượng có thể đo được trên chuỗi URL như độ dài, số dấu gạch nối, số chữ số, số tên miền con và hậu tố. Đây là cơ sở để xây dựng đặc trưng cho mô hình học máy.
+
+\section{Cấu trúc URL và các nhóm đặc trưng nhận diện}
+\subsection{Cấu trúc của một URL}
+Một URL gồm các thành phần: giao thức (scheme), thông tin người dùng, tên máy chủ (host), cổng, đường dẫn (path), chuỗi truy vấn (query) và phân mảnh (fragment). Tên máy chủ được phân tách tiếp thành tên miền con, tên miền đăng ký và hậu tố công cộng (Hình~\ref{fig:url}). Ranh giới giữa các phần này được xác định theo danh sách hậu tố công cộng (Public Suffix List – PSL), trong đó những chuỗi như \textit{co.uk} hoặc \textit{web.app} được coi là hậu tố.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\fontsize{8}{10}\selectfont,seg/.style={font=\sffamily\fontsize{11.6}{13}\selectfont,inner xsep=1.6pt,inner ysep=4pt,anchor=base west,text=black},lb/.style={align=center,text=cink}]
+\node[seg,fill=cblue!14] (a) at (0,0) {https://};
+\node[seg,fill=corange!18] (b) at (a.base east) {user@};
+\node[seg,fill=cviolet!15] (c) at (b.base east) {login.paypal.};
+\node[seg,fill=cred!18] (d) at (c.base east) {secure-check};
+\node[seg,fill=cred!30] (e) at (d.base east) {.com};
+\node[seg,fill=black!9] (f) at (e.base east) {:8080};
+\node[seg,fill=cgreen!15] (g) at (f.base east) {/verify/acc};
+\node[seg,fill=corange!25] (h) at (g.base east) {?id=123};
+\node[seg,fill=black!14] (i) at (h.base east) {\#top};
+\foreach \n/\t in {a/Giao thức\\(scheme),c/Tên miền con\\(subdomain),e/Hậu tố\\(suffix),g/Đường dẫn\\(path),i/Phân\\mảnh}{\node[lb,above=0.42cm of \n] (t\n) {\t};\draw[cmuted,line width=0.5pt] (\n.north) -- (t\n.south);}
+\foreach \n/\t in {b/Thông tin\\người dùng,f/Cổng,h/Truy vấn\\(query)}{\node[lb,below=0.42cm of \n] (t\n) {\t};\draw[cmuted,line width=0.5pt] (\n.south) -- (t\n.north);}
+\draw[cred,line width=0.9pt] ($(d.south west)+(0,-0.12)$) -- ++(0,-0.12) -| ($(e.south east)+(0,-0.12)$);
+\node[lb,font=\sffamily\bfseries\fontsize{8}{10}\selectfont] at ($(d.south west)!0.5!(e.south east)+(0,-0.5)$) {Tên miền đăng ký};
+\draw[cink,line width=0.9pt] ($(c.south west)+(0,-1.25)$) -- ++(0,-0.14) -| ($(e.south east)+(0,-1.25)$);
+\node[lb,font=\sffamily\bfseries\fontsize{8.4}{10}\selectfont] at ($(c.south west)!0.5!(e.south east)+(0,-1.68)$) {Tên máy chủ (host): dữ liệu đầu vào của bộ đặc trưng chính};
+\end{tikzpicture}
+\caption{Các thành phần của một URL (ví dụ minh họa)}
+\label{fig:url}
+\end{figure}
+
+Tên miền đăng ký là thành phần mà một chủ thể phải đăng ký và chịu trách nhiệm quản lý, trong khi tên miền con, đường dẫn và tham số có thể được đặt tùy ý. Trong ví dụ ở Hình~\ref{fig:url}, chuỗi \textit{paypal} chỉ là một phần của tên miền con, còn địa chỉ thuộc quyền kiểm soát của chủ sở hữu tên miền \textit{secure-check.com}. Do các URL có cùng tên miền đăng ký thuộc cùng một chủ thể, tên miền đăng ký được sử dụng làm đơn vị phân chia dữ liệu khi đánh giá mô hình.
+
+\subsection{Các nhóm đặc trưng của URL}
+Từ cấu trúc URL và các thủ thuật ngụy trang đã trình bày, đề tài tổ chức đặc trưng thành bảy nhóm (Bảng~\ref{tab:signs}), trong đó năm nhóm đầu là nội dung trọng tâm.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Các nhóm đặc trưng của URL và ý nghĩa nhận diện}\label{tab:signs}
+\begin{tabular}{|L{3.534cm}|L{7.183cm}|L{5.359cm}|}
+\hline
+\centering\textbf{Nhóm đặc trưng} & \centering\textbf{Ý nghĩa nhận diện} & \centering\arraybackslash\textbf{Ví dụ}\\\hline
+Độ dài & URL dài gây khó khăn cho việc quan sát tên miền thực & URL có nhiều tham số và mã hóa phần trăm\\\hline
+Ký tự đặc biệt, chữ số & Dấu gạch nối, @, ?, = và chữ số tạo cấu trúc giả mạo hoặc tên sinh tự động & \textit{brand-secure-login}\\\hline
+Tên miền con & Tên thương hiệu được đặt ở phần có thể thay đổi tùy ý & \textit{paypal} đứng trước \textit{secure-check.com}\\\hline
+Địa chỉ IP & Không yêu cầu đăng ký tên miền & \textit{192.0.2.15} thay cho tên miền\\\hline
+Từ khóa nhạy cảm & Liên quan đến hành động đăng nhập, xác minh, thanh toán & \textit{login}, \textit{verify}, \textit{account}, \textit{bank}\\\hline
+Độ ngẫu nhiên & Chuỗi sinh tự động thường có entropy cao & Tên máy chủ gồm chữ và số không có nghĩa\\\hline
+Giao thức, tham số & Trạng thái sử dụng \textit{https} và số tham số truy vấn & Giao thức \textit{http}, nhiều tham số\\\hline
+\end{tabular}
+\end{table}
+
+Không có đặc trưng đơn lẻ nào đủ để kết luận một URL là phishing. URL hợp pháp vẫn có thể dài hoặc chứa từ khóa \textit{login}, trong khi URL phishing vẫn có thể ngắn và sử dụng \textit{https}. Do đó, cần một phương pháp kết hợp nhiều đặc trưng để ước lượng xác suất phishing, và học máy đáp ứng được yêu cầu này.
+
+\section{Học máy trong phát hiện URL lừa đảo}
+\subsection{Phương pháp tiếp cận và biểu diễn đặc trưng URL}
+Các phương pháp phát hiện URL độc hại gồm hai nhóm chính là danh sách đen kết hợp luật thủ công và học máy \cite{sahoo2017}. Danh sách đen có tốc độ tra cứu cao nhưng không bao quát được địa chỉ mới; luật thủ công dễ diễn giải nhưng cần cập nhật thường xuyên khi kỹ thuật tấn công thay đổi. Với nhóm học máy, đặc trưng có thể được trích xuất từ chuỗi URL, từ thông tin máy chủ hoặc từ nội dung trang web. Đặc trưng nội dung cung cấp nhiều thông tin nhưng yêu cầu tải trang, làm tăng thời gian xử lý và rủi ro bảo mật.
+
+Đề tài sử dụng học máy trên đặc trưng của chuỗi URL vì phương pháp này có khả năng tổng quát hóa sang địa chỉ mới, thời gian dự đoán ngắn và không cần tải trang. Về mặt học máy, đây là bài toán phân loại nhị phân có giám sát, trong đó mô hình học một hàm ánh xạ từ biểu diễn số của URL sang xác suất phishing.
+
+Thuật toán học máy yêu cầu đầu vào dạng số, do đó chuỗi URL được chuyển thành vector đặc trưng theo hai phương pháp:
+\begin{itemize}
+\item \textbf{Đặc trưng từ vựng} là các đại lượng được thiết kế dựa trên những nhóm ở Bảng~\ref{tab:signs}, ví dụ độ dài, số dấu chấm, số chữ số và entropy. Vector thu được có số chiều thấp và dễ diễn giải, nhưng chỉ phản ánh những khía cạnh đã được xác định trước.
+\item \textbf{Đặc trưng n-gram ký tự} được trích xuất tự động bằng cách tách URL thành các chuỗi con liên tiếp có độ dài $n$; ví dụ, từ \textit{login} tạo ra các 3-gram \textit{log}, \textit{ogi} và \textit{gin}. Phương pháp này ghi nhận được các mẫu chuỗi trong tên miền và hậu tố, nhưng tạo ra vector có số chiều rất lớn và làm tăng nguy cơ mô hình ghi nhớ tên miền cụ thể.
+\end{itemize}
+
+Hai phương pháp có tính bổ sung cho nhau và đều được sử dụng trong đề tài.
+
+\subsection{Hai bộ dữ liệu công khai}
+\label{sec:datasets}
+Đề tài sử dụng hai bộ dữ liệu công khai có nhãn (Bảng~\ref{tab:data}). PhiUSIIL là bộ dữ liệu chính, gồm địa chỉ URL, nhãn và 54 cột đặc trưng có sẵn. Các cột đặc trưng này được loại bỏ do phần lớn được tính từ nội dung HTML của trang web, trong khi mục tiêu của đề tài là cảnh báo trước khi tải trang. Bộ Mendeley được tổng hợp từ các nguồn như PhishTank và Majestic Million, chỉ gồm địa chỉ URL và nhãn; trong hai tệp được công bố, đề tài sử dụng tệp có đủ hai lớp hợp pháp và phishing.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Thông tin về hai bộ dữ liệu}\label{tab:data}
+\begin{tabular}{|L{3.420cm}|L{6.328cm}|L{6.328cm}|}
+\hline
+\centering\textbf{Thông tin} & \centering\textbf{PhiUSIIL Phishing URL} & \centering\arraybackslash\textbf{Mendeley Phishing URL}\\\hline
+Nơi công bố & UCI Machine Learning Repository, mã 967 \cite{prasad2024,prasaddata} & Mendeley Data, phiên bản 1, năm 2024 \cite{kaitholikkal2024}\\\hline
+Số URL & 235.795 & 450.176\\\hline
+Hợp pháp & 134.850 (57,19\%) & 345.738 (76,80\%)\\\hline
+Phishing & 100.945 (42,81\%) & 104.438 (23,20\%)\\\hline
+Tỉ lệ hợp pháp : phishing & 1,34 : 1 & 3,31 : 1\\\hline
+Dữ liệu sử dụng & Địa chỉ URL và nhãn (2 trong 56 cột) & Địa chỉ URL và nhãn (2 cột)\\\hline
+Vai trò & Bộ dữ liệu chính & Bộ dữ liệu đối chiếu\\\hline
+\end{tabular}
+\end{table}
+
+So với PhiUSIIL, bộ Mendeley có quy mô gần gấp đôi, mức mất cân bằng lớp cao hơn và cách thu thập khác. Việc áp dụng cùng một quy trình trên hai bộ dữ liệu cho phép kiểm tra tính ổn định của các nhận định: nhận định đúng trên cả hai bộ có độ tin cậy cao hơn nhận định chỉ đúng trên một bộ.
+
+\subsection{Hai thách thức về dữ liệu}
+\label{sec:traps}
+Hai thách thức về dữ liệu có thể khiến kết quả đánh giá cao hơn năng lực thực tế của mô hình:
+\begin{itemize}
+\item \textbf{Rò rỉ dữ liệu theo tên miền:} một tên miền có thể có nhiều URL. Khi dữ liệu được chia ngẫu nhiên, các URL cùng tên miền xuất hiện ở cả tập huấn luyện và tập kiểm tra, mô hình có thể dự đoán đúng nhờ ghi nhớ tên miền và kết quả không phản ánh khả năng nhận diện tên miền mới.
+\item \textbf{Thiên lệch do cách thu thập dữ liệu:} URL hợp pháp và URL phishing thường được lấy từ các nguồn khác nhau nên có những khác biệt hình thức không liên quan đến hành vi lừa đảo, chẳng hạn giao thức hoặc sự có mặt của đường dẫn. Mô hình có thể sử dụng các khác biệt này như một lối tắt (shortcut), đạt kết quả cao trên bộ dữ liệu nhưng suy giảm khi áp dụng cho nguồn dữ liệu khác.
+\end{itemize}
+
+Để kiểm soát hai thách thức trên, đề tài chia dữ liệu theo tên miền đăng ký và đánh giá các mô hình trên ba mức thông tin đầu vào, từ toàn bộ URL đến chỉ gồm tên máy chủ (Mục~\ref{sec:levels}).
+
+\section{Nền tảng thuật toán}
+Xét tập huấn luyện gồm $N$ mẫu $(x_i, y_i)$, trong đó $x_i$ là vector đặc trưng và \mbox{$y_i \in \{0, 1\}$}, với $y_i = 1$ tương ứng lớp phishing. Mỗi mô hình ước lượng xác suất \mbox{$p_i = P(y = 1 \mid x_i)$}; URL được gán nhãn phishing khi xác suất này đạt ngưỡng quyết định, mặc định là 0,5.
+
+\subsection{Biểu diễn đặc trưng}
+Mức độ ngẫu nhiên của một chuỗi ký tự $S$ được đo bằng entropy Shannon, với $p_c$ là tần suất tương đối của ký tự $c$ trong chuỗi:
+\begin{equation}
+H(S) = -\sum_{c \in S} p_c \log_2 p_c
+\end{equation}
+
+Phần lớn các đại lượng đếm trên URL có phân bố lệch phải. Đối với Hồi quy Logistic, các đại lượng này được biến đổi logarit, sau đó chuẩn hóa theo trung bình $\mu_j$ và độ lệch chuẩn $\sigma_j$ ước lượng trên tập huấn luyện:
+\begin{equation}
+x'_j = \ln\left(1 + x_j\right), \qquad z_j = \frac{x'_j - \mu_j}{\sigma_j}
+\end{equation}
+
+Đối với n-gram ký tự, mỗi n-gram $t$ trong URL $u$ được gán trọng số TF-IDF, sau đó vector được chuẩn hóa theo chuẩn L2:
+\begin{equation}
+\mathrm{tfidf}(t, u) = \left(1 + \ln \mathrm{tf}(t, u)\right) \cdot \left(\ln \frac{1 + N}{1 + \mathrm{df}(t)} + 1\right)
+\end{equation}
+trong đó $\mathrm{tf}(t, u)$ là số lần $t$ xuất hiện trong $u$ và $\mathrm{df}(t)$ là số URL huấn luyện chứa $t$. Theo công thức này, n-gram xuất hiện trong hầu hết các URL có trọng số thấp hơn n-gram đặc thù.
+
+\subsection{Hồi quy Logistic}
+Hồi quy Logistic (Logistic Regression – LR) là mô hình phân loại tuyến tính, ước lượng xác suất bằng cách áp dụng hàm sigmoid lên tổ hợp tuyến tính của các đặc trưng \cite{quy}:
+\begin{equation}
+p = \sigma\left(w^{\top} x + b\right) = \frac{1}{1 + e^{-(w^{\top} x + b)}}
+\end{equation}
+
+Các tham số $(w, b)$ được xác định bằng cách cực tiểu hóa hàm mất mát entropy chéo có trọng số lớp và điều chuẩn L2:
+\begin{equation}
+\frac{1}{2}\lVert w \rVert^2 + C \sum_{i=1}^{N} c_{y_i}\left[-y_i \ln p_i - (1 - y_i)\ln(1 - p_i)\right]
+\end{equation}
+trong đó $C$ là nghịch đảo của cường độ điều chuẩn và $c_y = N/(2N_y)$ là trọng số cân bằng, làm tăng mức phạt đối với lỗi trên lớp có ít mẫu. LR có thời gian huấn luyện ngắn và dễ diễn giải thông qua dấu, độ lớn của hệ số; hạn chế của mô hình là chỉ biểu diễn được ranh giới quyết định tuyến tính.
+
+\subsection{Complement Naive Bayes}
+Naive Bayes giả thiết các đặc trưng độc lập có điều kiện khi biết nhãn. Complement Naive Bayes \cite{rennie2003} là biến thể dành cho dữ liệu mất cân bằng, trong đó tham số của lớp $c$ được ước lượng từ các mẫu không thuộc lớp $c$:
+\begin{equation}
+\theta_{c,i} = \frac{\alpha + \sum_{j:\,y_j \neq c} d_{ij}}{\alpha n + \sum_{j:\,y_j \neq c} \sum_k d_{kj}}, \qquad \hat{y} = \arg\min_c \sum_i t_i \ln \theta_{c,i}
+\end{equation}
+trong đó $d_{ij}$ là số lần n-gram $i$ xuất hiện trong URL $j$, $\alpha$ là hệ số làm trơn, $n$ là số n-gram và $t_i$ là tần suất của n-gram $i$ trong URL cần phân loại. Thuật toán chỉ yêu cầu phép đếm nên có chi phí huấn luyện thấp.
+
+\subsection{Random Forest}
+Cây quyết định phân chia không gian đặc trưng thông qua chuỗi điều kiện so sánh đặc trưng với ngưỡng. Tại nút chứa tập mẫu $S$, điều kiện được chọn là điều kiện làm giảm độ vẩn đục Gini nhiều nhất:
+\begin{equation}
+\mathrm{Gini}(S) = 1 - \sum_{k \in \{0,1\}} p_k^2, \qquad \Delta = \mathrm{Gini}(S) - \frac{|S_L|}{|S|}\mathrm{Gini}(S_L) - \frac{|S_R|}{|S|}\mathrm{Gini}(S_R)
+\end{equation}
+trong đó $p_k$ là tỉ lệ mẫu thuộc lớp $k$; $S_L$ và $S_R$ là hai tập con sau khi phân tách. Cây chỉ có một điều kiện phân tách được gọi là cây quyết định một tầng (Decision Stump), được sử dụng làm mô hình cơ sở trong đề tài.
+
+Random Forest (RF) \cite{breiman2001} kết hợp $B$ cây quyết định, mỗi cây được huấn luyện trên một mẫu bootstrap và chỉ xét một tập con đặc trưng ngẫu nhiên tại mỗi nút. Xác suất dự đoán là giá trị trung bình của các cây:
+\begin{equation}
+p(x) = \frac{1}{B}\sum_{b=1}^{B} p_b(x)
+\end{equation}
+
+Việc lấy trung bình làm giảm phương sai so với một cây đơn lẻ. Tổng mức giảm Gini của mỗi đặc trưng trên toàn bộ các cây được dùng làm thước đo mức độ quan trọng của đặc trưng (Mục~\ref{sec:importance}).
+
+\subsection{Gradient Boosting và XGBoost}
+XGBoost \cite{chen2016} thuộc nhóm thuật toán tăng cường gradient (gradient boosting), trong đó các cây được huấn luyện tuần tự và cây sau hiệu chỉnh sai số của tổ hợp các cây trước: \mbox{$F_m(x) = F_{m-1}(x) + \eta f_m(x)$}, với $\eta$ là tốc độ học. Từ khai triển Taylor bậc hai của hàm mất mát, trọng số tối ưu của một lá và độ lợi khi phân tách một nút được xác định như sau:
+\begin{equation}
+w^{*} = -\frac{G}{H + \lambda}, \qquad \mathrm{Gain} = \frac{1}{2}\left[\frac{G_L^2}{H_L + \lambda} + \frac{G_R^2}{H_R + \lambda} - \frac{(G_L + G_R)^2}{H_L + H_R + \lambda}\right] - \gamma
+\end{equation}
+trong đó $G$ và $H$ là tổng đạo hàm bậc một và bậc hai của hàm mất mát trên các mẫu thuộc nút; chỉ số $L$ và $R$ biểu thị nút con trái và nút con phải; $\lambda$ và $\gamma$ là hệ số điều chuẩn. Quá trình huấn luyện dừng sớm khi hàm mất mát trên phần dữ liệu dừng sớm không tiếp tục giảm sau một số vòng lặp cho trước.
+
+\subsection{Linear SVM và Stacking Ensemble (mô hình đối chiếu)}
+Máy vector hỗ trợ tuyến tính (Linear SVM) tìm siêu phẳng phân tách hai lớp với lề lớn nhất. Với nhãn được quy đổi về $\tilde{y}_i \in \{-1, +1\}$, hàm mục tiêu sử dụng hàm mất mát hinge bình phương có dạng:
+\begin{equation}
+\frac{1}{2}\lVert w \rVert^2 + C \sum_{i=1}^{N} c_{y_i} \max\left(0,\, 1 - \tilde{y}_i\left(w^{\top} x_i + b\right)\right)^2
+\end{equation}
+
+Linear SVM phù hợp với dữ liệu thưa và có số chiều lớn như biểu diễn TF-IDF của n-gram ký tự. Do đầu ra của SVM không phải là xác suất, giá trị quyết định được hiệu chỉnh bằng hàm sigmoid theo phương pháp Platt.
+
+Stacking \cite{wolpert1992} là phương pháp học kết hợp, trong đó một mô hình cấp hai học cách tổ hợp dự đoán của các mô hình thành phần. Trong đề tài, mô hình cấp hai là Hồi quy Logistic, nhận đầu vào là logit xác suất $z_m$ của bốn mô hình Random Forest, XGBoost, Linear SVM và Complement Naive Bayes:
+\begin{equation}
+p = \sigma\left(\beta_0 + \sum_m \beta_m z_m\right)
+\end{equation}
+
+Hai mô hình đầu sử dụng đặc trưng từ vựng, hai mô hình sau sử dụng n-gram ký tự, nhờ đó mô hình kết hợp khai thác được cả hai phương pháp biểu diễn URL. Để hạn chế quá khớp, mô hình cấp hai được huấn luyện trên phần dữ liệu chưa sử dụng khi huấn luyện các mô hình thành phần.
+
+\section{Các chỉ số đánh giá mô hình}
+\label{sec:metrics}
+Kết quả phân loại được tổng hợp trong ma trận nhầm lẫn với bốn đại lượng: số URL phishing được phát hiện đúng (TP), số URL hợp pháp được nhận diện đúng (TN), số URL hợp pháp bị dự đoán là phishing (FP, báo nhầm) và số URL phishing bị dự đoán là hợp pháp (FN, bỏ sót). Hai loại lỗi có hệ quả khác nhau: báo nhầm làm gián đoạn truy cập và giảm độ tin cậy của cảnh báo, còn bỏ sót khiến người dùng tiếp xúc với trang lừa đảo.
+
+Do số mẫu của hai lớp không cân bằng, tỉ lệ dự đoán đúng (Accuracy) không phản ánh đầy đủ chất lượng mô hình. Trên tập kiểm tra của Mendeley, mô hình luôn dự đoán hợp pháp đạt Accuracy 77,20\% nhưng không phát hiện được URL phishing nào. Vì vậy, đề tài sử dụng Precision, Recall và F1 của lớp phishing làm chỉ số chính:
+\begin{equation}
+\mathrm{Precision} = \frac{TP}{TP + FP}, \quad\ \mathrm{Recall} = \frac{TP}{TP + FN}, \quad\ F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}
+\end{equation}
+
+Precision là tỉ lệ URL phishing thực sự trong số các URL được cảnh báo, Recall là tỉ lệ URL phishing được phát hiện, F1 là trung bình điều hòa của hai chỉ số này.
+
+Ba chỉ số trên phụ thuộc vào ngưỡng quyết định. Để đánh giá khả năng xếp hạng độc lập với ngưỡng, đề tài sử dụng ROC-AUC, là diện tích dưới đường cong biểu diễn Recall theo tỉ lệ báo nhầm $\mathrm{FPR} = FP/(FP + TN)$. ROC-AUC bằng xác suất để một URL phishing chọn ngẫu nhiên có điểm dự đoán cao hơn một URL hợp pháp chọn ngẫu nhiên.
+
+Các chỉ số bổ trợ gồm tỉ lệ bỏ sót $\mathrm{FNR} = 1 - \mathrm{Recall}$; Average Precision (AP), là diện tích dưới đường Precision–Recall và nhạy hơn ROC-AUC khi dữ liệu mất cân bằng \cite{saito2015}; hệ số tương quan Matthews (MCC), sử dụng cả bốn thành phần của ma trận nhầm lẫn và nhận giá trị từ −1 đến 1:
+\begin{equation}
+\mathrm{MCC} = \frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP + FP)(TP + FN)(TN + FP)(TN + FN)}}
+\end{equation}
+
+Để ước lượng các chỉ số trên một cách ổn định, đề tài sử dụng kiểm định chéo $k$ phần ($k$-fold), trong đó tập huấn luyện được chia thành $k$ phần có kích thước gần bằng nhau. Trong mỗi lượt, một phần được giữ lại để đánh giá, các phần còn lại được dùng để huấn luyện. Chất lượng của mô hình được ước lượng bằng giá trị trung bình và độ lệch chuẩn của chỉ số đánh giá $s_j$ qua $k$ lượt:
+\begin{equation}
+\bar{s} = \frac{1}{k}\sum_{j=1}^{k} s_j, \qquad \sigma_s = \sqrt{\frac{1}{k-1}\sum_{j=1}^{k}\left(s_j - \bar{s}\right)^2}
+\end{equation}
+
+Trong đề tài, các phần được chia theo tên miền đăng ký để mỗi tên miền chỉ thuộc một phần. Độ lệch chuẩn phản ánh mức độ ổn định của mô hình khi nhóm tên miền dùng để đánh giá thay đổi.
+
+Quá khớp xảy ra khi mô hình đạt kết quả cao trên dữ liệu huấn luyện nhưng thấp hơn rõ rệt trên dữ liệu kiểm định. Ngược lại, chưa khớp xảy ra khi kết quả thấp trên cả hai phần dữ liệu. Chênh lệch giữa hai kết quả là căn cứ để nhận biết hai hiện tượng này (Mục~\ref{sec:overfit}).
+
+\section{Kết luận chương 1}
+Phần lớn các hình thức phishing sử dụng URL làm phương tiện tiếp cận người dùng, do đó phân tích chuỗi URL cho phép phát hiện sớm nguy cơ trước khi trang web được tải. Các thủ thuật ngụy trang làm thay đổi những đại lượng có thể đo được trên URL, là cơ sở để xây dựng đặc trưng từ vựng và đặc trưng n-gram ký tự cho các thuật toán học máy. Rò rỉ dữ liệu theo tên miền và thiên lệch do cách thu thập dữ liệu là hai thách thức cần được kiểm soát khi đánh giá mô hình. Những nội dung này là căn cứ để mô hình hóa bài toán và xây dựng hệ thống ở Chương 2.
+
+% ============================ CHƯƠNG 2 ============================
+\mychapter{MÔ HÌNH BÀI TOÁN}{MÔ HÌNH BÀI TOÁN}
+
+\section{Phát biểu bài toán và kiến trúc hệ thống}
+\subsection{Phát biểu bài toán}
+Bài toán phát hiện URL phishing được mô hình hóa thành bài toán phân loại nhị phân trên chuỗi URL. Với một chuỗi URL $u$, hệ thống ước lượng xác suất $\hat{p}(u) = P(y = 1 \mid u)$ để $u$ là URL phishing và gán nhãn theo ngưỡng quyết định $\tau$:
+\begin{equation}
+\hat{y}(u) = 1 \ \text{ nếu } \ \hat{p}(u) \geq \tau; \qquad \hat{y}(u) = 0 \ \text{ nếu ngược lại}
+\end{equation}
+
+Các quy ước sử dụng thống nhất trong báo cáo được trình bày trong Bảng~\ref{tab:conv}. Lớp dương của bài toán là phishing; do nhãn gốc của PhiUSIIL quy ước ngược lại, nhãn được quy đổi trước khi tính các chỉ số đánh giá.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Quy ước của bài toán}\label{tab:conv}
+\begin{tabular}{|L{4.762cm}|L{11.613cm}|}
+\hline
+\centering\textbf{Thành phần} & \centering\arraybackslash\textbf{Quy ước}\\\hline
+Đầu vào & Chuỗi URL; không truy cập và không tải nội dung trang web\\\hline
+Đầu ra & Xác suất phishing trong đoạn [0, 1] và nhãn dự đoán\\\hline
+Lớp dương, lớp âm & Phishing ($y = 1$) và hợp pháp ($y = 0$)\\\hline
+Ngưỡng quyết định $\tau$ & Mặc định 0,5; ngưỡng thứ hai được chọn trên tập kiểm định sao cho F1 lớn nhất\\\hline
+Đơn vị chia dữ liệu & Tên miền đăng ký; mỗi tên miền chỉ thuộc một tập\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Mục tiêu và tiêu chí đánh giá}
+\label{sec:criteria}
+Mục tiêu của hệ thống là phát hiện được nhiều URL phishing, hạn chế báo nhầm và duy trì được chất lượng trên các tên miền mới. Từ mục tiêu này, bốn nguyên tắc đánh giá được xác lập trước khi tiến hành thực nghiệm:
+\begin{enumerate}[label=\arabic*.]
+\item Chỉ số chính là Precision, Recall, F1 của lớp phishing và ROC-AUC; AP, MCC, FPR và FNR là chỉ số bổ trợ.
+\item Bộ đặc trưng tính từ tên máy chủ là bộ đánh giá chính do ít chịu ảnh hưởng của thiên lệch thu thập dữ liệu nhất; hai bộ đặc trưng còn lại được sử dụng để đối chứng.
+\item Các phép biến đổi có tham số ước lượng từ dữ liệu, gồm chuẩn hóa, bộ từ vựng n-gram và trọng số TF-IDF, chỉ được xác định trên dữ liệu huấn luyện.
+\item Siêu tham số, ngưỡng quyết định và mô hình cuối cùng được xác định trên tập huấn luyện và tập kiểm định; tập kiểm tra chỉ được sử dụng ở bước kiểm thử.
+\end{enumerate}
+
+\subsection{Kiến trúc hệ thống}
+\label{sec:arch}
+Hệ thống gồm hai luồng xử lý dùng chung bước trích xuất đặc trưng (Hình~\ref{fig:arch}). Luồng huấn luyện nhận các URL có nhãn, thực hiện làm sạch, chia dữ liệu theo tên miền, trích xuất đặc trưng, huấn luyện và kiểm định các mô hình để xác định mô hình cuối cùng và ngưỡng quyết định. Luồng dự đoán nhận một URL cần kiểm tra, áp dụng đúng phép trích xuất đặc trưng đã sử dụng khi huấn luyện, sau đó tính xác suất phishing và gán nhãn.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\fontsize{8}{10}\selectfont,
+  box/.style={draw=#1,line width=0.9pt,rounded corners=2.5pt,minimum width=3.17cm,minimum height=1.5cm,fill=#1!6,align=center,text=cink,inner sep=2pt},
+  inn/.style={draw=cviolet!55,line width=0.6pt,rounded corners=2pt,minimum width=2.75cm,minimum height=1.3cm,fill=white,align=center,text=cink,inner sep=2pt},
+  ar/.style={-{Latex[length=2.4mm]},line width=1.1pt,cink!75},
+  lb/.style={font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west,inner sep=0pt}]
+\newcommand{\bx}[3]{{\bfseries\fontsize{8.8}{11}\selectfont\color{#3}#1}\\[1.5pt]#2}
+\node[box=cblue,minimum width=2.8cm] (t1) at (1.4,0) {\bx{URL có nhãn}{Bộ PhiUSIIL,\\bộ Mendeley}{cblue!85!black}};
+\node[box=cblue,minimum width=2.95cm] (t2) at (4.665,0) {\bx{Chuẩn bị dữ liệu}{Làm sạch, chia theo\\tên miền đăng ký}{cblue!85!black}};
+\node[box=corange] (t4) at (11.67,0) {\bx{Huấn luyện mô hình}{LR, RF, XGBoost, SVM,\\NB, Stacking}{corange!80!black}};
+\node[box=corange,minimum width=3.3cm] (t5) at (15.31,0) {\bx{Kiểm định, kiểm thử}{Chọn mô hình cuối cùng,\\ngưỡng quyết định}{corange!80!black}};
+\node[box=cgreen,minimum width=2.8cm] (p1) at (1.4,-3) {\bx{URL cần kiểm tra}{Chuỗi URL do\\người dùng nhập}{cgreen!90!black}};
+\node[box=cgreen,minimum width=2.95cm] (p2) at (4.665,-3) {\bx{Xử lý URL}{Kiểm tra tính hợp lệ,\\tách tên máy chủ}{cgreen!90!black}};
+\node[box=cgreen] (p4) at (11.67,-3) {\bx{Mô hình triển khai}{Tính xác suất, so sánh\\với ngưỡng}{cgreen!90!black}};
+\node[box=cgreen,minimum width=3.3cm] (p5) at (15.31,-3) {\bx{Kết quả}{Xác suất phishing,\\nhãn dự đoán}{cgreen!90!black}};
+\node[box=cviolet,minimum height=4.5cm] (f) at (8.105,-1.5) {};
+\node[font=\sffamily\bfseries\fontsize{8.8}{11}\selectfont,text=cviolet!90!black,align=center] at (8.105,0.36) {Trích xuất đặc trưng};
+\node[inn] at (8.105,-0.72) {\textbf{Đặc trưng từ vựng}\\20, 19 hoặc 10\\đặc trưng};
+\node[inn] at (8.105,-2.4) {\textbf{N-gram ký tự}\\TF-IDF,\\tần suất bigram};
+\draw[ar] (t1)--(t2); \draw[ar] (t2)--(t2.east -| f.west); \draw[ar] (t4.west -| f.east)--(t4); \draw[ar] (t4)--(t5);
+\draw[ar] (p1)--(p2); \draw[ar] (p2)--(p2.east -| f.west); \draw[ar] (p4.west -| f.east)--(p4); \draw[ar] (p4)--(p5);
+\draw[ar] (t5.south) -- ++(0,-0.7) -| (p4.north);
+\node[lb,text=cblue!85!black] at ($(t1.north west)+(0,0.25)$) {LUỒNG HUẤN LUYỆN};
+\node[lb,text=cgreen!90!black] at ($(p1.north west)+(0,0.25)$) {LUỒNG DỰ ĐOÁN};
+\end{tikzpicture}
+\caption{Kiến trúc hệ thống phát hiện URL lừa đảo}
+\label{fig:arch}
+\end{figure}
+
+Đặc trưng từ vựng là đầu vào của LR, Random Forest và XGBoost; n-gram ký tự là đầu vào của Linear SVM và Complement NB. Stacking kết hợp xác suất dự đoán của Random Forest, XGBoost, Linear SVM và Complement NB.
+
+\section{Chuẩn bị dữ liệu}
+\label{sec:prep}
+Kết quả thống kê trên hai bộ dữ liệu (Mục~\ref{sec:clean} và Mục~\ref{sec:eda}) là căn cứ cho những quyết định về xử lý dữ liệu, xây dựng đặc trưng và lựa chọn mô hình, được tổng hợp trong Bảng~\ref{tab:decide}.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Kết quả thống kê và hướng xử lý tương ứng}\label{tab:decide}
+\begin{tabular}{|L{7.354cm}|L{7.240cm}|C{1.482cm}|}
+\hline
+\centering\textbf{Kết quả thống kê} & \centering\textbf{Hướng xử lý} & \centering\arraybackslash\textbf{Mục}\\\hline
+PhiUSIIL có 425 URL trùng lặp, Mendeley có 567 URL không hợp lệ & Loại bỏ ở bước làm sạch dữ liệu & \ref{sec:clean}\\\hline
+Hai lớp khác biệt lớn về giao thức, tiền tố \textit{www.} và đường dẫn & Xây dựng ba bộ đặc trưng với mức thông tin giảm dần & \ref{sec:levels}\\\hline
+Nhiều tên miền có từ hai URL trở lên & Chia dữ liệu theo tên miền đăng ký & \ref{sec:split}\\\hline
+Tỉ lệ hợp pháp : phishing là 1,34 : 1 và 3,31 : 1 & Sử dụng trọng số lớp; không dùng Accuracy làm chỉ số chính & \ref{sec:weight}\\\hline
+Các đại lượng đếm lệch phải, có giá trị cực lớn & Biến đổi logarit đối với mô hình tuyến tính; bổ sung các mô hình cây & \ref{sec:models}\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Nguồn dữ liệu và làm sạch}
+\label{sec:clean}
+Dữ liệu được lấy từ hai bộ PhiUSIIL và Mendeley đã giới thiệu ở Mục~\ref{sec:datasets}. Bảng~\ref{tab:quality} trình bày kết quả kiểm tra chất lượng dữ liệu gốc. Cả hai bộ dữ liệu không có ô thiếu và không có URL mang nhãn mâu thuẫn. PhiUSIIL có 425 URL trùng lặp, chiếm 0,18\%; Mendeley có 567 URL không xác định được tên máy chủ hợp lệ, chiếm 0,13\%.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Chất lượng dữ liệu gốc và mức độ tập trung theo tên miền}\label{tab:quality}
+\begin{tabular}{|L{9.736cm}|C{3.170cm}|C{3.170cm}|}
+\hline
+\centering\textbf{Chỉ tiêu} & \centering\textbf{PhiUSIIL} & \centering\arraybackslash\textbf{Mendeley}\\\hline
+Số URL & 235.795 & 450.176\\\hline
+Số ô thiếu dữ liệu & 0 & 0\\\hline
+Số URL có nhãn mâu thuẫn & 0 & 0\\\hline
+Số URL trùng lặp & 425 & 0\\\hline
+Số URL không hợp lệ & 0 & 567\\\hline
+Số tên miền đăng ký & 197.709 & 140.237\\\hline
+Số URL trung bình trên mỗi tên miền & 1,19 & 3,21\\\hline
+Số URL lớn nhất của một tên miền & 3.097 & 12.895\\\hline
+Tỉ lệ URL thuộc tên miền có từ hai URL trở lên & 19,4\% & 77,5\%\\\hline
+\end{tabular}
+\end{table}
+
+Hai bộ dữ liệu được làm sạch theo cùng bốn tiêu chí: thiếu địa chỉ hoặc nhãn, không xác định được tên máy chủ hợp lệ, có nhãn mâu thuẫn và trùng lặp. Số URL còn lại sau từng bước được trình bày trong Bảng~\ref{tab:clean}.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Số URL qua từng bước làm sạch}\label{tab:clean}
+\begin{tabular}{|L{6.057cm}|C{2.355cm}|C{2.355cm}|C{2.355cm}|C{2.355cm}|}
+\hline
+\multirow{2}{=}{\centering\textbf{Bước làm sạch}} & \multicolumn{2}{c|}{\textbf{PhiUSIIL}} & \multicolumn{2}{c|}{\textbf{Mendeley}}\\\cline{2-3}\cline{4-5}
+ & \centering\textbf{Còn lại} & \centering\textbf{Bị loại} & \centering\textbf{Còn lại} & \centering\arraybackslash\textbf{Bị loại}\\\hline
+Dữ liệu gốc & 235.795 & 0 & 450.176 & 0\\\hline
+Loại URL thiếu địa chỉ hoặc nhãn & 235.795 & 0 & 450.176 & 0\\\hline
+Loại URL không hợp lệ & 235.795 & 0 & 449.609 & 567\\\hline
+Loại URL có nhãn mâu thuẫn & 235.795 & 0 & 449.609 & 0\\\hline
+Loại URL trùng lặp & 235.370 & 425 & 449.609 & 0\\\hline
+\end{tabular}
+\end{table}
+
+URL có cấu trúc bất thường, chẳng hạn sử dụng địa chỉ IP hoặc chứa ký tự @, được giữ lại do đây là tín hiệu nhận diện phishing. Giá trị ngoại lai không bị loại bỏ mà được xử lý bằng biến đổi logarit và chuẩn hóa khi huấn luyện mô hình tuyến tính.
+
+\subsection{Chia dữ liệu theo tên miền đăng ký}
+\label{sec:split}
+Dữ liệu được chia thành tập huấn luyện (Train), tập kiểm định (Validation) và tập kiểm tra (Test) theo tỉ lệ xấp xỉ 70/15/15, phân nhóm theo tên miền đăng ký và phân tầng theo nhãn. Phép chia được chấp nhận khi thỏa mãn ba điều kiện: không có tên miền thuộc hai tập, kích thước mỗi tập lệch không quá một điểm phần trăm so với tỉ lệ đặt ra và tỉ lệ phishing lệch không quá một điểm phần trăm so với toàn bộ dữ liệu. Khoảng 10\% số tên miền của tập huấn luyện được tách riêng để dừng sớm quá trình huấn luyện XGBoost (Bảng~\ref{tab:split}).
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Kết quả chia dữ liệu theo tên miền đăng ký}\label{tab:split}
+\begin{tabular}{|L{4.164cm}|C{1.868cm}|C{1.868cm}|C{1.868cm}|C{1.868cm}|C{1.868cm}|C{1.868cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Tập dữ liệu}} & \multicolumn{3}{c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\cline{2-4}\cline{5-7}
+ & \centering\textbf{Số URL} & \centering\textbf{Phishing (\%)} & \centering\textbf{Số tên miền} & \centering\textbf{Số URL} & \centering\textbf{Phishing (\%)} & \centering\arraybackslash\textbf{Số tên miền}\\\hline
+Huấn luyện (Train) & 165.320 & 43,00 & 137.922 & 315.162 & 23,21 & 97.891\\\hline
+\hspace{0.8em}Phần huấn luyện & 149.827 & 43,40 & 124.092 & 290.561 & 22,87 & 88.179\\\hline
+\hspace{0.8em}Phần dừng sớm & 15.493 & 39,08 & 13.830 & 24.601 & 27,25 & 9.712\\\hline
+Kiểm định (Validation) & 34.891 & 41,84 & 29.895 & 64.138 & 22,95 & 21.182\\\hline
+Kiểm tra (Test) & 35.159 & 42,22 & 29.892 & 70.309 & 22,80 & 21.164\\\hline
+\end{tabular}
+\Tnote{Phần dừng sớm được tách từ tập huấn luyện, dùng để xác định số cây của XGBoost.}
+\end{table}
+
+\subsection{Xử lý mất cân bằng lớp}
+\label{sec:weight}
+Mất cân bằng lớp được xử lý bằng trọng số lớp $w_c = N/(2N_c)$ tính trên tập huấn luyện. Trọng số của lớp phishing và lớp hợp pháp lần lượt là 1,163 và 0,877 đối với PhiUSIIL, 2,154 và 0,651 đối với Mendeley. XGBoost sử dụng trọng số lớp dương bằng tỉ số giữa số URL hợp pháp và số URL phishing, tương ứng 1,304 và 3,373. Phương pháp này không làm thay đổi dữ liệu, do đó tập kiểm định và tập kiểm tra giữ nguyên phân bố lớp ban đầu.
+
+Các kỹ thuật lấy mẫu lại không được sử dụng. SMOTE tạo ra vector đặc trưng không tương ứng với URL thực và không áp dụng được cho n-gram ký tự; lấy mẫu giảm loại bỏ nhiều URL hợp pháp trong khi mức mất cân bằng của dữ liệu ở mức vừa phải.
+
+\section{Xây dựng đặc trưng}
+\label{sec:features}
+\subsection{Tiền xử lý URL và ba bộ đặc trưng}
+\label{sec:levels}
+Để định lượng ảnh hưởng của thiên lệch thu thập dữ liệu, đề tài xây dựng ba bộ đặc trưng với mức thông tin giảm dần (Bảng~\ref{tab:sets}). Bộ đầy đủ sử dụng toàn bộ URL. Bộ không giao thức loại bỏ giao thức, tiền tố \textit{www.} ở đầu và dấu / ở cuối URL. Bộ tên máy chủ chỉ sử dụng tên máy chủ. Chênh lệch kết quả giữa các bộ phản ánh mức độ phụ thuộc của mô hình vào giao thức và đường dẫn.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Ba bộ đặc trưng đối chứng}\label{tab:sets}
+\begin{tabular}{|L{3.077cm}|L{6.042cm}|C{2.686cm}|L{3.972cm}|}
+\hline
+\centering\textbf{Bộ đặc trưng} & \centering\textbf{Chuỗi ký tự sử dụng} & \centering\textbf{Số đặc trưng từ vựng} & \centering\arraybackslash\textbf{Vai trò}\\\hline
+Đầy đủ & URL gốc & 20 & Tham chiếu\\\hline
+Không giao thức & URL bỏ giao thức, tiền tố \textit{www.} và dấu / ở cuối & 19 & Đối chứng\\\hline
+Tên máy chủ & Tên máy chủ bỏ tiền tố \textit{www.} & 10 & Bộ đánh giá chính\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Đặc trưng từ vựng}
+Bảy nhóm đặc trưng ở Chương 1 được cụ thể hóa thành 20 đặc trưng của bộ đầy đủ (Bảng~\ref{tab:feat}). Bộ không giao thức gồm 19 đặc trưng, được tính bằng cùng công thức trên URL đã rút gọn. Bộ tên máy chủ gồm 10 đặc trưng, được tính riêng trên tên máy chủ. Mỗi đặc trưng là một hàm xác định của chính chuỗi URL nên việc tính trên toàn bộ dữ liệu không gây rò rỉ.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Danh sách đặc trưng từ vựng của ba bộ đặc trưng}\label{tab:feat}
+\begin{tabular}{|L{3.379cm}|L{6.922cm}|C{1.526cm}|C{1.908cm}|C{1.744cm}|}
+\hline
+\centering\textbf{Nhóm} & \centering\textbf{Đặc trưng} & \centering\textbf{Đầy đủ} & \centering\textbf{Không giao thức} & \centering\arraybackslash\textbf{Tên máy chủ}\\\hline
+\multirow{3}{=}{Độ dài} & Độ dài URL & x & x & –\\\cline{2-5}
+ & Độ dài tên máy chủ & x & x & x\\\cline{2-5}
+ & Độ dài đường dẫn, độ dài chuỗi truy vấn & x & x & –\\\hline
+\multirow{4}{=}{Ký tự đặc biệt, chữ số} & Số dấu chấm, số dấu gạch nối & x & x & x\\\cline{2-5}
+ & Số dấu gạch dưới, số dấu / & x & x & –\\\cline{2-5}
+ & Số chữ số, tỉ lệ chữ số & x & x & x\\\cline{2-5}
+ & Tỉ lệ chữ cái, số ký tự đặc biệt, có ký tự @ & x & x & –\\\hline
+Tên miền con, hậu tố & Số tên miền con, độ dài hậu tố & x & x & x\\\hline
+Địa chỉ IP & Tên máy chủ là địa chỉ IP & x & x & x\\\hline
+Từ khóa nhạy cảm & Số từ khóa nhạy cảm & x & x & x\\\hline
+Độ ngẫu nhiên & Entropy của chuỗi ký tự & x & x & x\\\hline
+\multirow{2}{=}{Giao thức, tham số} & Sử dụng \textit{https} & x & – & –\\\cline{2-5}
+ & Số tham số truy vấn & x & x & –\\\hline
+\multicolumn{2}{|l|}{\textbf{Tổng số đặc trưng}} & \textbf{20} & \textbf{19} & \textbf{10}\\\hline
+\end{tabular}
+\end{table}
+
+Danh sách từ khóa nhạy cảm gồm 11 từ: \textit{login}, \textit{signin}, \textit{verify}, \textit{secure}, \textit{account}, \textit{update}, \textit{bank}, \textit{confirm}, \textit{password}, \textit{paypal}, \textit{webscr}. Trong bộ tên máy chủ, số tên miền con và độ dài hậu tố được xác định theo danh sách hậu tố công cộng, nhờ đó nhận diện đúng các hậu tố gồm nhiều thành phần như \textit{co.uk} hoặc \textit{web.app}.
+
+\subsection{Đặc trưng n-gram ký tự}
+Chuỗi ký tự của từng bộ đặc trưng được tách thành các n-gram có độ dài từ 1 đến 5, phân biệt chữ hoa và chữ thường. Đề tài giữ lại tối đa 200.000 n-gram xuất hiện trong ít nhất hai URL, sau đó gán trọng số TF-IDF để làm đầu vào cho Linear SVM. Đối với Complement Naive Bayes, đầu vào là số lần xuất hiện của các cặp hai ký tự liền kề (bigram). Bộ từ vựng n-gram và trọng số TF-IDF chỉ được xác định trên tập huấn luyện.
+
+\section{Thiết kế và cấu hình mô hình}
+\label{sec:models}
+Từ kết quả phân tích dữ liệu, thuật toán cần đáp ứng bốn yêu cầu: xử lý được phân bố lệch và giá trị cực lớn, biểu diễn được quan hệ kết hợp giữa các đặc trưng, làm việc được với dữ liệu thưa có số chiều lớn và hỗ trợ trọng số lớp. Trên cơ sở đó, đề tài lựa chọn sáu mô hình học máy và hai mô hình cơ sở (Bảng~\ref{tab:cand}).
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Các thuật toán được lựa chọn}\label{tab:cand}
+\begin{tabular}{|L{4.447cm}|L{4.675cm}|L{6.955cm}|}
+\hline
+\centering\textbf{Thuật toán} & \centering\textbf{Dữ liệu đầu vào} & \centering\arraybackslash\textbf{Căn cứ lựa chọn}\\\hline
+Logistic Regression (LR) & Đặc trưng từ vựng & Mô hình tuyến tính tham chiếu, dễ diễn giải\\\hline
+Random Forest (RF) & Đặc trưng từ vựng & Biểu diễn quan hệ phi tuyến, ít nhạy với ngoại lai và đặc trưng tương quan\\\hline
+XGBoost (XGB) & Đặc trưng từ vựng & Hiệu quả cao trên dữ liệu dạng bảng, hỗ trợ dừng sớm\\\hline
+Linear SVM (SVM) & TF-IDF của n-gram ký tự & Phù hợp với dữ liệu thưa, số chiều lớn\\\hline
+Complement Naive Bayes (NB) & Tần suất bigram ký tự & Chi phí tính toán thấp, phù hợp với dữ liệu mất cân bằng\\\hline
+Stacking & Xác suất của RF, XGB, SVM, NB & Kết hợp hai phương pháp biểu diễn URL\\\hline
+Majority & Không sử dụng đặc trưng & Mô hình cơ sở, luôn dự đoán lớp đa số\\\hline
+Decision Stump (Stump) & Một đặc trưng từ vựng & Mô hình cơ sở, cây quyết định một tầng\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Các mô hình chính theo yêu cầu đề tài}
+\label{sec:config}
+Theo nhiệm vụ của đề tài, bốn mô hình chính gồm LR, Random Forest, XGBoost và Complement NB, với cấu hình được trình bày trong Bảng~\ref{tab:config}. Các mô hình học máy và Decision Stump đều sử dụng trọng số lớp đã nêu ở Mục~\ref{sec:weight}.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Cấu hình các mô hình chính}\label{tab:config}
+\begin{tabular}{|L{3.484cm}|L{12.891cm}|}
+\hline
+\centering\textbf{Mô hình} & \centering\arraybackslash\textbf{Cấu hình}\\\hline
+LR & Biến đổi logarit cho các đại lượng lệch phải, chuẩn hóa; điều chuẩn L2; hệ số $C$ chọn trong khoảng từ $10^{-4}$ đến $10^{2}$\\\hline
+Random Forest & 300 cây; mỗi nút xét $\sqrt{d}$ trong số $d$ đặc trưng; mỗi lá có ít nhất 2 mẫu\\\hline
+XGBoost & Tối đa 2.000 cây; tốc độ học 0,05; độ sâu tối đa 8; tỉ lệ lấy mẫu dòng và cột 0,8; dừng sớm sau 50 vòng lặp\\\hline
+Complement NB & Hệ số làm trơn $\alpha = 1$\\\hline
+\end{tabular}
+\end{table}
+
+Hệ số $C$ của LR được chọn bằng tìm kiếm lưới kết hợp kiểm định chéo 5 phần theo tên miền, tiêu chí là F1 của lớp phishing. Số cây của XGBoost được xác định bằng phương pháp dừng sớm. Các giá trị được chọn cho từng bộ đặc trưng được trình bày trong Bảng~\ref{tab:hyper}.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Giá trị siêu tham số được lựa chọn}\label{tab:hyper}
+\begin{tabular}{|L{4.633cm}|C{1.790cm}|C{1.790cm}|C{1.790cm}|C{1.790cm}|C{1.790cm}|C{1.790cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Siêu tham số}} & \multicolumn{3}{c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\cline{2-4}\cline{5-7}
+ & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\textbf{Đầy đủ} & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\arraybackslash\textbf{Đầy đủ}\\\hline
+Hệ số $C$ của LR & 10 & 0,001 & 100 & 0,1 & 10 & 100\\\hline
+Số cây của XGBoost & 162 & 250 & 220 & 60 & 841 & 392\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Mô hình cơ sở và mô hình đối chiếu}
+Hai mô hình cơ sở là Majority và Decision Stump, xác định mức kết quả tối thiểu để so sánh. Hai mô hình đối chiếu là Linear SVM và Stacking. Cấu hình của bốn mô hình được trình bày trong Bảng~\ref{tab:config2}.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Cấu hình mô hình cơ sở và mô hình đối chiếu}\label{tab:config2}
+\begin{tabular}{|L{3.484cm}|L{12.891cm}|}
+\hline
+\centering\textbf{Mô hình} & \centering\arraybackslash\textbf{Cấu hình}\\\hline
+Majority & Luôn dự đoán lớp đa số (hợp pháp)\\\hline
+Decision Stump & Cây quyết định một tầng\\\hline
+Linear SVM & $C = 1$; hiệu chỉnh xác suất bằng hàm sigmoid trên 5 phần chia theo tên miền\\\hline
+Stacking & Mô hình cấp hai là LR trên logit xác suất của RF, XGBoost, Linear SVM và Complement NB\\\hline
+\end{tabular}
+\end{table}
+
+Năm thuật toán đơn và hai mô hình cơ sở được đánh giá sơ bộ bằng kiểm định chéo 3 phần theo tên miền trên một phần tập huấn luyện, gồm 43.578 URL của PhiUSIIL và 38.753 URL của Mendeley, với bộ tên máy chủ (Bảng~\ref{tab:screen}).
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Kết quả sàng lọc sơ bộ bằng kiểm định chéo 3 phần}\label{tab:screen}
+\begin{tabular}{|L{3.573cm}|C{2.869cm}|C{1.516cm}|C{1.516cm}|C{2.869cm}|C{1.516cm}|C{1.516cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Thuật toán}} & \multicolumn{3}{c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\cline{2-4}\cline{5-7}
+ & \centering\textbf{F1} & \centering\textbf{MCC} & \centering\textbf{ROC-AUC} & \centering\textbf{F1} & \centering\textbf{MCC} & \centering\arraybackslash\textbf{ROC-AUC}\\\hline
+Logistic Regression & 0,7859 ± 0,0407 & 0,6457 & 0,8435 & 0,5298 ± 0,0041 & 0,3701 & 0,7450\\\hline
+Random Forest & 0,7868 ± 0,0382 & 0,6536 & 0,8623 & 0,4756 ± 0,0201 & 0,2722 & 0,6866\\\hline
+XGBoost & 0,7976 ± 0,0450 & 0,6829 & 0,8728 & 0,5094 ± 0,0297 & 0,3226 & 0,7310\\\hline
+Linear SVM & \textbf{0,8413 ± 0,0361} & \textbf{0,7228} & \textbf{0,9172} & 0,4388 ± 0,1640 & 0,3326 & \textbf{0,7719}\\\hline
+Complement NB & 0,7043 ± 0,0508 & 0,5710 & 0,8157 & \textbf{0,5312 ± 0,0828} & 0,3397 & 0,7660\\\hline
+Majority & 0,0000 ± 0,0000 & 0,0000 & 0,5000 & 0,0000 ± 0,0000 & 0,0000 & 0,5000\\\hline
+Decision Stump & 0,7185 ± 0,0638 & 0,5185 & 0,7536 & 0,4119 ± 0,0377 & \textbf{0,3781} & 0,6272\\\hline
+\end{tabular}
+\Tnote{Số in đậm là giá trị cao nhất trong cột.}
+\end{table}
+
+Trên PhiUSIIL, Linear SVM đạt F1 cao nhất (0,8413), trong khi Complement NB (0,7043) chưa vượt mô hình cơ sở Decision Stump (0,7185). Trên Mendeley, cả năm thuật toán đều có F1 cao hơn mô hình cơ sở; Complement NB và LR đạt F1 cao nhất. Linear SVM có F1 thấp nhất trong năm thuật toán nhưng có ROC-AUC cao nhất (0,7719), cho thấy ngưỡng 0,5 chưa phù hợp với mô hình này khi lượng dữ liệu huấn luyện nhỏ. Xét theo MCC, Decision Stump đạt giá trị cao nhất trên Mendeley (0,3781), do đó ưu thế của các thuật toán trên mẫu này chưa rõ ràng.
+
+Do thứ hạng trên mẫu nhỏ chưa ổn định, toàn bộ các thuật toán được tiếp tục huấn luyện trên tập huấn luyện đầy đủ. Mô hình cuối cùng được lựa chọn bằng kiểm định chéo 5 phần (Mục~\ref{sec:cv}).
+
+\section{Thiết kế chương trình kiểm tra URL}
+\label{sec:program}
+Chương trình kiểm tra URL được xây dựng từ mô hình cuối cùng của bộ tên máy chủ trên mỗi bộ dữ liệu. Mô hình được đóng gói cùng bộ trích xuất đặc trưng và ngưỡng quyết định đã chọn, có thể hoạt động độc lập với môi trường huấn luyện. Quá trình dự đoán gồm bốn bước:
+\begin{enumerate}[label=\arabic*.]
+\item Kiểm tra tính hợp lệ của URL; chuỗi không hợp lệ bị từ chối;
+\item Tách tên máy chủ từ URL;
+\item Trích xuất đặc trưng và tính xác suất phishing;
+\item So sánh xác suất với ngưỡng quyết định để gán nhãn.
+\end{enumerate}
+
+Người dùng truy cập mô hình qua giao diện web hoặc giao diện lập trình ứng dụng (API). Kết quả chạy chương trình được trình bày ở Mục~\ref{sec:demo}.
+
+\section{Kết luận chương 2}
+Bài toán phát hiện URL phishing được phát biểu dưới dạng phân loại nhị phân trên chuỗi URL và được giải quyết theo quy trình chín bước. Kết quả thống kê cho thấy dữ liệu có tên miền tập trung, phân bố lệch phải và thiên lệch hình thức giữa hai lớp. Bước tiền xử lý giải quyết các vấn đề này bằng cách làm sạch dữ liệu, xây dựng ba bộ đặc trưng đối chứng, chia dữ liệu theo tên miền đăng ký và sử dụng trọng số lớp. Kết quả sàng lọc sơ bộ là căn cứ để xác định sáu mô hình và hai mô hình cơ sở được huấn luyện, đánh giá ở Chương 3. Mô hình cuối cùng được đóng gói thành chương trình kiểm tra URL.
+
+% ============================ CHƯƠNG 3 ============================
+\mychapter{PHƯƠNG PHÁP THỬ NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}{PHƯƠNG PHÁP THỬ NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}
+
+\section{Quy trình và môi trường thực nghiệm}
+\subsection{Quy trình thực nghiệm chín bước}
+\label{sec:flow}
+Thử nghiệm có hai mục tiêu: so sánh chất lượng của các mô hình trên những tên miền chưa xuất hiện khi huấn luyện và xác định mức độ ảnh hưởng của thông tin đầu vào đến kết quả dự đoán. Thực nghiệm được tổ chức theo quy trình chín bước (Hình~\ref{fig:flow}) và áp dụng thống nhất cho hai bộ dữ liệu. Nội dung và kết quả của từng bước được trình bày trong Bảng~\ref{tab:flow}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\fontsize{8.2}{10.2}\selectfont,
+  box/.style={draw=#1,line width=0.9pt,rounded corners=2.5pt,minimum width=4.35cm,minimum height=1.62cm,fill=#1!6,align=center,text=cink,inner sep=3pt},
+  ar/.style={-{Latex[length=2.6mm]},line width=1.1pt,cink!75}]
+\newcommand{\bx}[3]{{\bfseries\fontsize{9.2}{11.4}\selectfont\color{#3}#1}\\[1.5pt]#2}
+\node[box=cblue] (s1) at (0,0) {\bx{1. Thu thập dữ liệu}{PhiUSIIL: 235.795 URL\\Mendeley: 450.176 URL}{cblue!85!black}};
+\node[box=cblue] (s2) at (5.1,0) {\bx{2. Thống kê}{Chất lượng dữ liệu,\\phân bố theo lớp}{cblue!85!black}};
+\node[box=cblue] (s3) at (10.2,0) {\bx{3. Tiền xử lý dữ liệu}{Làm sạch, trích xuất đặc trưng,\\chia dữ liệu theo tên miền}{cblue!85!black}};
+\node[box=cblue] (s4) at (10.2,-2.6) {\bx{4. Trực quan hóa dữ liệu}{Phân bố, tương quan,\\hậu tố tên miền}{cblue!85!black}};
+\node[box=cviolet] (s5) at (5.1,-2.6) {\bx{5. Chọn thuật toán}{Danh sách thuật toán,\\sàng lọc sơ bộ}{cviolet!90!black}};
+\node[box=corange] (s6) at (0,-2.6) {\bx{6. Model training}{Huấn luyện mô hình}{corange!80!black}};
+\node[box=corange] (s7) at (0,-5.2) {\bx{7. Model validation}{Kiểm định chéo, chọn ngưỡng\\và mô hình cuối cùng}{corange!80!black}};
+\node[box=cgreen] (s8) at (5.1,-5.2) {\bx{8. Model testing}{Kiểm thử trên tên miền mới,\\phân tích lỗi}{cgreen!90!black}};
+\node[box=cgreen] (s9) at (10.2,-5.2) {\bx{9. Model deployment}{Đóng gói, triển khai\\và kiểm tra hoạt động}{cgreen!90!black}};
+\draw[ar] (s1)--(s2); \draw[ar] (s2)--(s3); \draw[ar] (s3)--(s4); \draw[ar] (s4)--(s5); \draw[ar] (s5)--(s6);
+\draw[{Latex[length=2.6mm]}-{Latex[length=2.6mm]},line width=1.1pt,corange!80!black] (s6)--(s7);
+\begin{scope}[on background layer]\node[draw=corange!85!black,dashed,line width=0.9pt,rounded corners=4pt,fit=(s6)(s7),inner sep=6.5pt] (grp) {};\end{scope}
+\draw[ar] (grp.east |- s8.west)--(s8.west); \draw[ar] (s8)--(s9);
+\end{tikzpicture}
+\caption{Quy trình thực nghiệm chín bước của đề tài}
+\label{fig:flow}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Nội dung và kết quả của từng bước trong quy trình}\label{tab:flow}
+\begin{tabular}{|C{1.039cm}|L{3.282cm}|L{5.798cm}|L{3.829cm}|C{1.531cm}|}
+\hline
+\centering\textbf{Bước} & \centering\textbf{Tên bước} & \centering\textbf{Nội dung thực hiện} & \centering\textbf{Kết quả} & \centering\arraybackslash\textbf{Mục}\\\hline
+1 & Thu thập dữ liệu & Thu thập hai bộ dữ liệu URL công khai có nhãn & Dữ liệu gốc & \ref{sec:datasets}\\\hline
+2 & Thống kê & Kiểm tra chất lượng dữ liệu, thống kê mô tả theo lớp & Các vấn đề cần xử lý & \ref{sec:clean}, \ref{sec:eda}\\\hline
+3 & Tiền xử lý dữ liệu & Làm sạch, trích xuất đặc trưng, chia dữ liệu, tính trọng số lớp & Ba bộ đặc trưng, ba tập dữ liệu & \ref{sec:prep}, \ref{sec:features}\\\hline
+4 & Trực quan hóa dữ liệu & Biểu diễn phân bố, tương quan và tỉ lệ phishing theo hậu tố & Đặc điểm phân biệt hai lớp & \ref{sec:eda}\\\hline
+5 & Chọn thuật toán & Xác định các thuật toán phù hợp và sàng lọc sơ bộ & Danh sách thuật toán & \ref{sec:models}\\\hline
+6 & Model training & Huấn luyện các mô hình, chọn siêu tham số & Các mô hình đã huấn luyện & \ref{sec:models}\\\hline
+7 & Model validation & Kiểm định chéo, đánh giá quá khớp, chọn ngưỡng quyết định & Mô hình cuối cùng & \ref{sec:val}\\\hline
+8 & Model testing & Đánh giá trên tập kiểm tra, so sánh, phân tích lỗi & Kết quả đánh giá & \ref{sec:test}, \ref{sec:gen}, \ref{sec:impall}, \ref{sec:errall}\\\hline
+9 & Model deployment & Đóng gói mô hình và kiểm tra hoạt động & Mô hình triển khai & \ref{sec:program}, \ref{sec:demo}\\\hline
+\end{tabular}
+\end{table}
+
+Huấn luyện và kiểm định là hai bước lặp: mỗi cấu hình được huấn luyện, đánh giá trên phần dữ liệu không tham gia huấn luyện và so sánh với các cấu hình khác. Quan hệ giữa kiểm định và kiểm thử là một chiều; sau khi tập kiểm tra được sử dụng, mô hình và ngưỡng quyết định không được điều chỉnh.
+
+\subsection{Môi trường thực nghiệm và hai đợt chạy}
+\label{sec:env}
+Thực nghiệm được thực hiện trên nền tảng Kaggle với bộ xử lý đồ họa NVIDIA Tesla T4, ngôn ngữ Python và các thư viện scikit-learn 1.6.1 \cite{pedregosa2011}, XGBoost 3.4.1, NumPy 2.1.3 và SciPy 1.16.3. Thực nghiệm gồm hai đợt chạy, mỗi đợt xử lý một bộ dữ liệu với cùng quy trình và cùng cấu hình mô hình. Toàn bộ số liệu và biểu đồ kết quả trong báo cáo được lấy từ hai đợt chạy này, trong đó tên đặc trưng trên biểu đồ được ghi lại bằng tiếng Việt.
+
+\subsection{Nguyên tắc chống rò rỉ dữ liệu}
+Bốn nguyên tắc được áp dụng để kết quả đánh giá không bị ảnh hưởng bởi rò rỉ dữ liệu:
+\begin{itemize}
+\item \textbf{Tách biệt tên miền:} ba tập dữ liệu và các phần trong kiểm định chéo đều được chia theo tên miền đăng ký.
+\item \textbf{Ước lượng tham số tiền xử lý trên dữ liệu huấn luyện:} phép chuẩn hóa, bộ từ vựng n-gram và trọng số TF-IDF được đóng gói cùng mô hình và được ước lượng lại trong mỗi lượt kiểm định chéo.
+\item \textbf{Huấn luyện mô hình kết hợp trên dữ liệu riêng:} mô hình cấp hai của Stacking được huấn luyện trên tập kiểm định, là dữ liệu chưa sử dụng khi huấn luyện các mô hình thành phần.
+\item \textbf{Xác định mô hình trước khi kiểm thử:} mô hình cuối cùng và ngưỡng quyết định được xác định trước khi sử dụng tập kiểm tra.
+\end{itemize}
+
+\section{Phân tích khám phá dữ liệu}
+\label{sec:eda}
+Các bảng thống kê trong mục này được tính trên dữ liệu gốc. Các biểu đồ được xây dựng trên tập huấn luyện để không sử dụng thông tin của tập kiểm định và tập kiểm tra.
+
+\subsection{Khác biệt đặc trưng giữa hai lớp}
+Thống kê mô tả của sáu đại lượng cơ bản theo từng lớp được trình bày trong Bảng~\ref{tab:desc}.
+
+\begin{table}[htbp]
+\centering\Tsmall\setlength{\tabcolsep}{3pt}
+\caption{Thống kê mô tả sáu đại lượng cơ bản theo lớp}\label{tab:desc}
+\begin{tabular}{|L{3.292cm}|L{1.796cm}|C{1.293cm}|C{1.173cm}|C{1.197cm}|C{1.137cm}|C{1.293cm}|C{1.173cm}|C{1.197cm}|C{1.137cm}|}
+\hline
+\multirow{2}{=}[-6pt]{\centering\textbf{Đại lượng}} & \multirow{2}{=}[-6pt]{\centering\textbf{Lớp}} & \multicolumn{4}{c|}{\textbf{PhiUSIIL}} & \multicolumn{4}{c|}{\textbf{Mendeley}}\\\cline{3-6}\cline{7-10}
+ &  & \centering\textbf{Trung bình} & \centering\textbf{Trung vị} & \centering\textbf{Lớn nhất} & \centering\textbf{Độ lệch} & \centering\textbf{Trung bình} & \centering\textbf{Trung vị} & \centering\textbf{Lớn nhất} & \centering\arraybackslash\textbf{Độ lệch}\\\hline
+\multirow{2}{=}{Độ dài URL} & Hợp pháp & 27,23 & 27 & 58 & 0,55 & 58,48 & 53 & 651 & 2,08\\\cline{2-10}
+ & Phishing & 46,24 & 34 & 6.097 & 38,00 & 66,17 & 50 & 2.314 & 6,71\\\hline
+\multirow{2}{=}{Độ dài tên máy chủ} & Hợp pháp & 19,23 & 19 & 50 & 0,55 & 19,62 & 19 & 75 & 1,23\\\cline{2-10}
+ & Phishing & 24,46 & 22 & 110 & 1,80 & 18,14 & 16 & 240 & 5,97\\\hline
+\multirow{2}{=}{Số dấu chấm} & Hợp pháp & 2,16 & 2 & 5 & 2,49 & 2,65 & 3 & 28 & 2,01\\\cline{2-10}
+ & Phishing & 2,38 & 2 & 99 & 17,94 & 2,52 & 2 & 32 & 3,73\\\hline
+\multirow{2}{=}{Số dấu gạch nối} & Hợp pháp & 0,08 & 0 & 6 & 4,30 & 1,46 & 0 & 42 & 3,13\\\cline{2-10}
+ & Phishing & 0,71 & 0 & 286 & 73,32 & 0,56 & 0 & 37 & 6,63\\\hline
+\multirow{2}{=}{Số dấu /} & Hợp pháp & 2,00 & 2 & 2 & 0,00 & 4,30 & 4 & 21 & 1,18\\\cline{2-10}
+ & Phishing & 3,02 & 3 & 68 & 4,43 & 4,94 & 5 & 46 & 1,63\\\hline
+\multirow{2}{=}{Số chữ số} & Hợp pháp & 0,05 & 0 & 8 & 8,39 & 3,28 & 0 & 165 & 3,05\\\cline{2-10}
+ & Phishing & 4,34 & 0 & 2.011 & 64,70 & 7,26 & 1 & 631 & 6,83\\\hline
+\end{tabular}
+\Tnote{Độ lệch: hệ số skewness của phân bố.}
+\end{table}
+
+Phân bố của các đại lượng có độ lệch phải lớn và chứa giá trị cực lớn. Độ dài URL phishing của PhiUSIIL có trung bình 46,24 và trung vị 34 ký tự, trong khi giá trị lớn nhất là 6.097 ký tự. Đây là căn cứ để áp dụng biến đổi logarit đối với mô hình tuyến tính.
+
+Quan hệ giữa đặc trưng và nhãn không đồng nhất giữa hai bộ dữ liệu. Số dấu gạch nối trung bình của URL phishing cao hơn URL hợp pháp ở PhiUSIIL (0,71 so với 0,08) nhưng thấp hơn ở Mendeley (0,56 so với 1,46). Do đó, quy luật học được trên một bộ dữ liệu không mặc nhiên áp dụng được cho bộ còn lại.
+
+Hình~\ref{fig:hist} trình bày phân bố của độ dài URL, độ dài tên máy chủ và entropy của URL theo hai lớp.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.12cm}}c@{\hspace{0.12cm}}c@{}}
+\figlab{Độ dài URL} & \figlab{Độ dài tên máy chủ} & \figlab{Entropy của URL}\\[1pt]
+\includegraphics[width=5.05cm]{phan_bo_1_do_dai_url_phi.png} & \includegraphics[width=5.05cm]{phan_bo_2_do_dai_may_chu_phi.png} & \includegraphics[width=5.05cm]{phan_bo_3_entropy_phi.png}\\
+\multicolumn{3}{c}{\figlab{(a) PhiUSIIL}}\\[5pt]
+\includegraphics[width=5.05cm]{phan_bo_1_do_dai_url_men.png} & \includegraphics[width=5.05cm]{phan_bo_2_do_dai_may_chu_men.png} & \includegraphics[width=5.05cm]{phan_bo_3_entropy_men.png}\\
+\multicolumn{3}{c}{\figlab{(b) Mendeley}}
+\end{tabular}
+\caption{Phân bố của ba đặc trưng theo lớp trên tập huấn luyện}
+\label{fig:hist}
+\end{figure}
+
+\subsection{Dấu hiệu lối tắt do cách thu thập dữ liệu}
+\label{sec:shortcut}
+Bảng~\ref{tab:flag} so sánh tỉ lệ URL có một số đặc điểm hình thức ở hai lớp.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Tỉ lệ URL có từng đặc điểm hình thức theo lớp (\%)}\label{tab:flag}
+\begin{tabular}{|L{6.057cm}|C{2.355cm}|C{2.355cm}|C{2.355cm}|C{2.355cm}|}
+\hline
+\multirow{2}{=}{\centering\textbf{Đặc điểm}} & \multicolumn{2}{c|}{\textbf{PhiUSIIL}} & \multicolumn{2}{c|}{\textbf{Mendeley}}\\\cline{2-3}\cline{4-5}
+ & \centering\textbf{Hợp pháp} & \centering\textbf{Phishing} & \centering\textbf{Hợp pháp} & \centering\arraybackslash\textbf{Phishing}\\\hline
+Sử dụng giao thức \textit{https} & 100,00 & 48,74 & 100,00 & 6,24\\\hline
+Tên máy chủ có tiền tố \textit{www.} & 100,00 & 41,35 & 99,80 & 13,09\\\hline
+Có đường dẫn sau tên máy chủ & 0,00 & 27,20 & 85,05 & 91,88\\\hline
+Tên máy chủ là địa chỉ IP & 0,00 & 0,60 & 0,00 & 3,80\\\hline
+\end{tabular}
+\end{table}
+
+Toàn bộ URL hợp pháp của PhiUSIIL sử dụng giao thức \textit{https}, có tiền tố \textit{www.} và không có đường dẫn, nghĩa là đều là địa chỉ trang chủ. Ở Mendeley, khác biệt lớn nhất nằm ở giao thức: tỉ lệ sử dụng \textit{https} của URL phishing chỉ là 6,24\%. Những khác biệt này xuất phát chủ yếu từ cách thu thập dữ liệu, không phản ánh bản chất của hành vi lừa đảo và có thể trở thành lối tắt cho mô hình.
+
+Hình~\ref{fig:corr} trình bày hệ số tương quan hạng Spearman giữa 20 đặc trưng của bộ đầy đủ và nhãn phishing.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.2cm}}c@{}}
+\includegraphics[width=7.6cm]{tuong_quan_phi.png} & \includegraphics[width=7.6cm]{tuong_quan_men.png}\\
+\figlab{(a) PhiUSIIL} & \figlab{(b) Mendeley}
+\end{tabular}
+\caption{Tương quan giữa các đặc trưng và nhãn phishing trên tập huấn luyện}
+\label{fig:corr}
+\end{figure}
+
+Trên PhiUSIIL, ba đặc trưng có tương quan mạnh nhất với nhãn là số dấu / (+0,67), độ dài đường dẫn (+0,67) và việc sử dụng \textit{https} (−0,61). Trên Mendeley, ba đặc trưng tương ứng là việc sử dụng \textit{https} (−0,95), số tên miền con (−0,54) và số từ khóa nhạy cảm (+0,34). Phần lớn các đặc trưng này liên quan đến hình thức của URL đã nêu ở Bảng~\ref{tab:flag}, vì vậy bộ tên máy chủ được chọn làm bộ đánh giá chính.
+
+Giữa các đặc trưng với nhau, một số cặp có tương quan rất cao ($|\rho| \geq 0{,}9$), gồm độ dài chuỗi truy vấn và số tham số truy vấn, số chữ số và tỉ lệ chữ số trên cả hai bộ dữ liệu, độ dài đường dẫn và số dấu / trên PhiUSIIL. Các cặp này không ảnh hưởng nhiều đến mô hình cây nhưng làm cho hệ số của mô hình tuyến tính khó diễn giải riêng lẻ.
+
+Mười hậu tố tên miền phổ biến nhất của hai bộ dữ liệu được trình bày trong Bảng~\ref{tab:suffix}. Hình~\ref{fig:suffix} trình bày tỉ lệ phishing của 15 hậu tố tên miền phổ biến nhất trên tập huấn luyện.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Mười hậu tố tên miền phổ biến nhất của hai bộ dữ liệu}\label{tab:suffix}
+\begin{tabular}{|L{3.077cm}|C{2.154cm}|C{2.359cm}|L{3.077cm}|C{2.154cm}|C{2.359cm}|}
+\hline
+\multicolumn{3}{|c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\hline
+\centering\textbf{Hậu tố} & \centering\textbf{Số URL} & \centering\textbf{Phishing (\%)} & \centering\textbf{Hậu tố} & \centering\textbf{Số URL} & \centering\arraybackslash\textbf{Phishing (\%)}\\\hline
+\textit{com} & 103.693 & 33,7 & \textit{com} & 308.377 & 16,3\\\hline
+\textit{org} & 18.029 & 8,4 & \textit{org} & 38.168 & 8,9\\\hline
+\textit{net} & 6.781 & 41,1 & \textit{net} & 16.390 & 30,8\\\hline
+\textit{web.app} & 5.754 & 100,0 & \textit{ca} & 8.816 & 7,5\\\hline
+\textit{firebaseapp.com} & 5.594 & 100,0 & \textit{blogspot.com} & 7.180 & 2,0\\\hline
+\textit{co.uk} & 4.083 & 6,8 & \textit{edu} & 6.971 & 0,3\\\hline
+\textit{de} & 3.927 & 15,8 & \textit{co.uk} & 5.194 & 24,6\\\hline
+\textit{ru} & 3.826 & 77,1 & Địa chỉ IP & 3.946 & 100,0\\\hline
+\textit{repl.co} & 2.882 & 100,0 & \textit{ru} & 3.542 & 94,1\\\hline
+\textit{io} & 2.595 & 83,4 & \textit{com.br} & 3.389 & 97,9\\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.2cm}}c@{}}
+\includegraphics[width=7.6cm]{hau_to_phi.png} & \includegraphics[width=7.6cm]{hau_to_men.png}\\
+\figlab{(a) PhiUSIIL} & \figlab{(b) Mendeley}
+\end{tabular}
+\caption{Tỉ lệ phishing của 15 hậu tố tên miền phổ biến nhất trên tập huấn luyện}
+\label{fig:suffix}
+\end{figure}
+
+Tỉ lệ phishing chênh lệch lớn giữa các hậu tố. Ba hậu tố \textit{web.app}, \textit{firebaseapp.com} và \textit{repl.co} của PhiUSIIL chỉ xuất hiện ở URL phishing; hậu tố \textit{com.br} của Mendeley có 97,9\% URL phishing, trong khi hậu tố \textit{edu} chỉ có 0,3\%. Hậu tố tên miền do đó có giá trị phân biệt cao, đồng thời có thể tạo ra thiên lệch khi phân bố hậu tố của hai lớp phụ thuộc vào nguồn thu thập.
+
+\section{Kết quả của các mô hình trên tập Test}
+\label{sec:test}
+Bảng~\ref{tab:test} trình bày kết quả của tám mô hình trên tập kiểm tra (Test) với bộ tên máy chủ. Các URL trong tập này thuộc những tên miền không xuất hiện trong tập huấn luyện và tập kiểm định. Mô hình cuối cùng là Stacking đối với PhiUSIIL và Linear SVM đối với Mendeley, được xác định bằng kiểm định chéo trước khi sử dụng tập kiểm tra (Mục~\ref{sec:final}).
+
+\begin{table}[htbp]
+\centering\Tsmall\setlength{\tabcolsep}{2pt}
+\caption{Kết quả trên tập kiểm tra với bộ tên máy chủ (ngưỡng 0,5)}\label{tab:test}
+\begin{tabular}{|L{3.129cm}|C{1.506cm}|C{1.485cm}|C{1.294cm}|C{1.294cm}|C{1.294cm}|C{1.294cm}|C{1.294cm}|C{1.506cm}|C{1.294cm}|}
+\hline
+\centering\textbf{Mô hình} & \centering\textbf{Accuracy} & \centering\textbf{Precision} & \centering\textbf{Recall} & \centering\textbf{F1} & \centering\textbf{MCC} & \centering\textbf{FPR} & \centering\textbf{FNR} & \centering\textbf{ROC-AUC} & \centering\arraybackslash\textbf{AP}\\\hline
+\multicolumn{10}{|l|}{\textit{PhiUSIIL (35.159 URL)}}\\\hline
+Logistic Regression & 0,7868 & 0,8141 & 0,6415 & 0,7176 & 0,5603 & 0,1070 & 0,3585 & 0,7947 & 0,8176\\\hline
+Random Forest & 0,8039 & 0,8560 & 0,6439 & 0,7349 & 0,5991 & 0,0791 & 0,3561 & 0,8372 & 0,8497\\\hline
+XGBoost & 0,8091 & 0,8640 & 0,6501 & 0,7420 & 0,6104 & 0,0748 & 0,3499 & 0,8444 & 0,8571\\\hline
+Linear SVM & 0,8485 & \textbf{0,8908} & 0,7308 & 0,8029 & 0,6907 & \textbf{0,0655} & 0,2692 & 0,9075 & 0,9113\\\hline
+Complement NB & 0,7697 & 0,8323 & 0,5692 & 0,6761 & 0,5291 & 0,0838 & 0,4308 & 0,8173 & 0,8214\\\hline
+Stacking & \textbf{0,8592} & 0,8741 & \textbf{0,7785} & \textbf{0,8235} & \textbf{0,7103} & 0,0820 & \textbf{0,2215} & \textbf{0,9111} & \textbf{0,9167}\\\hline
+Majority & 0,5778 & 0,0000 & 0,0000 & 0,0000 & 0,0000 & 0,0000 & 1,0000 & 0,5000 & –\\\hline
+Decision Stump & 0,7339 & 0,7375 & 0,5740 & 0,6456 & 0,4466 & 0,1493 & 0,4260 & 0,7124 & –\\\hline
+\multicolumn{10}{|l|}{\textit{Mendeley (70.309 URL)}}\\\hline
+Logistic Regression & 0,7533 & 0,4649 & 0,5440 & 0,5014 & 0,3407 & 0,1849 & 0,4560 & 0,7455 & 0,5100\\\hline
+Random Forest & 0,7301 & 0,4313 & 0,5764 & 0,4934 & 0,3208 & 0,2245 & 0,4236 & 0,7561 & 0,5550\\\hline
+XGBoost & 0,7525 & 0,4651 & 0,5701 & 0,5123 & 0,3520 & 0,1936 & 0,4299 & 0,7679 & 0,5815\\\hline
+Linear SVM & \textbf{0,8526} & \textbf{0,7401} & 0,5447 & 0,6275 & \textbf{0,5481} & \textbf{0,0565} & 0,4553 & 0,8742 & 0,7544\\\hline
+Complement NB & 0,7101 & 0,4187 & 0,6994 & 0,5239 & 0,3566 & 0,2867 & 0,3006 & 0,7607 & 0,5839\\\hline
+Stacking & 0,7888 & 0,5236 & \textbf{0,8159} & \textbf{0,6379} & 0,5231 & 0,2192 & \textbf{0,1841} & \textbf{0,8907} & \textbf{0,7813}\\\hline
+Majority & 0,7720 & 0,0000 & 0,0000 & 0,0000 & 0,0000 & 0,0000 & 1,0000 & 0,5000 & –\\\hline
+Decision Stump & 0,7997 & 0,6753 & 0,2337 & 0,3472 & 0,3120 & 0,0332 & 0,7663 & 0,6003 & –\\\hline
+\end{tabular}
+\Tnote{Số in đậm là giá trị tốt nhất trong sáu mô hình học máy của từng bộ dữ liệu. Dấu “–”: không tính.}
+\end{table}
+
+\subsection{Các mô hình trên đặc trưng từ vựng}
+Ba mô hình sử dụng đặc trưng từ vựng là LR, Random Forest và XGBoost có F1 từ 0,7176 đến 0,7420 trên PhiUSIIL và từ 0,4934 đến 0,5123 trên Mendeley, thấp hơn Linear SVM và Stacking trên cả hai bộ dữ liệu. Chênh lệch giữa ba mô hình này nhỏ hơn chênh lệch giữa chúng và Linear SVM, cho thấy phương pháp biểu diễn URL ảnh hưởng đến kết quả nhiều hơn việc thay đổi thuật toán trên cùng một biểu diễn. Trong nhóm này, XGBoost đạt F1 và ROC-AUC cao nhất trên cả hai bộ dữ liệu.
+
+\subsection{Các mô hình trên đặc trưng n-gram ký tự}
+Linear SVM sử dụng TF-IDF của n-gram ký tự, đạt F1 0,8029 trên PhiUSIIL và 0,6275 trên Mendeley, cao hơn cả ba mô hình sử dụng đặc trưng từ vựng. Complement NB chỉ sử dụng tần suất bigram, có F1 thấp hơn Linear SVM trên cả hai bộ dữ liệu (0,6761 và 0,5239).
+
+\subsection{So sánh tổng hợp giữa các mô hình}
+Trên PhiUSIIL, Stacking đạt giá trị cao nhất về F1 (0,8235), MCC (0,7103) và ROC-AUC (0,9111); Linear SVM đứng thứ hai với F1 0,8029. Trên Mendeley, Stacking có F1 cao hơn Linear SVM (0,6379 so với 0,6275), trong khi Linear SVM có MCC cao hơn (0,5481 so với 0,5231). Hai mô hình có sự đánh đổi khác nhau: Linear SVM có Precision cao hơn (0,7401 so với 0,5236), Stacking có Recall cao hơn (0,8159 so với 0,5447). Do mô hình cuối cùng được xác định trước khi kiểm thử, Linear SVM vẫn được giữ làm mô hình cuối cùng trên Mendeley.
+
+Hình~\ref{fig:cm} trình bày ma trận nhầm lẫn của mô hình cuối cùng với ngưỡng 0,5. Hình~\ref{fig:roc} trình bày đường cong ROC và đường cong Precision–Recall của sáu mô hình trên tập kiểm tra.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.5cm}}c@{}}
+\includegraphics[width=7.4cm]{ma_tran_nham_lan_phi.png} & \includegraphics[width=7.4cm]{ma_tran_nham_lan_men.png}\\
+\figlab{(a) PhiUSIIL, Stacking} & \figlab{(b) Mendeley, Linear SVM}
+\end{tabular}
+\caption{Ma trận nhầm lẫn của mô hình cuối cùng trên tập kiểm tra, bộ tên máy chủ}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.2cm}}c@{}}
+\includegraphics[width=8.2cm]{roc_phi.png} & \includegraphics[width=8.2cm]{roc_men.png}\\
+\figlab{(a) ROC, PhiUSIIL} & \figlab{(b) ROC, Mendeley}\\[5pt]
+\includegraphics[width=8.2cm]{precision_recall_phi.png} & \includegraphics[width=8.2cm]{precision_recall_men.png}\\
+\figlab{(c) Precision–Recall, PhiUSIIL} & \figlab{(d) Precision–Recall, Mendeley}
+\end{tabular}
+\caption{Đường cong ROC và Precision–Recall trên tập kiểm tra, bộ tên máy chủ}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Đối chiếu với mô hình cơ sở, XGBoost, Linear SVM và Stacking}
+\label{sec:compare}
+So với mô hình cơ sở, cả sáu mô hình đều có F1 và MCC cao hơn Decision Stump trên hai bộ dữ liệu. Mức cải thiện F1 lớn nhất thuộc về Stacking, đạt 0,1780 trên PhiUSIIL và 0,2907 trên Mendeley. Mô hình Majority có Accuracy 57,78\% và 77,20\% nhưng F1 bằng 0, cho thấy Accuracy không phù hợp làm chỉ số chính.
+
+Giữa các mô hình học máy, Linear SVM sử dụng n-gram ký tự có F1 cao hơn XGBoost sử dụng đặc trưng từ vựng 0,0609 đối với PhiUSIIL và 0,1152 đối với Mendeley. Stacking kết hợp hai phương pháp biểu diễn và đạt F1 cao nhất, nhưng chênh lệch so với Linear SVM chỉ là 0,0206 và 0,0104.
+
+\section{Tổng quát hóa theo cách chia dữ liệu và mức thông tin đầu vào}
+\label{sec:gen}
+\subsection{Chia ngẫu nhiên so với chia theo tên miền}
+\label{sec:random}
+Để đánh giá sự cần thiết của cách chia dữ liệu theo tên miền, phép chia ngẫu nhiên theo tỉ lệ 80/20 được khảo sát. Kết quả cho thấy 18,4\% URL kiểm tra của PhiUSIIL và 75,6\% URL kiểm tra của Mendeley có tên miền đã xuất hiện trong phần huấn luyện. Với cách chia theo tên miền, tỉ lệ này bằng 0\%.
+
+Khác biệt giữa hai bộ dữ liệu xuất phát từ mức độ tập trung theo tên miền (Bảng~\ref{tab:quality}). Trung bình mỗi tên miền có 1,19 URL ở PhiUSIIL và 3,21 URL ở Mendeley; tỉ lệ URL thuộc tên miền có từ hai URL trở lên tương ứng là 19,4\% và 77,5\%. Vì vậy, nguy cơ rò rỉ dữ liệu theo tên miền khi chia ngẫu nhiên ở Mendeley cao hơn ở PhiUSIIL.
+
+\subsection{Ảnh hưởng của mức thông tin đầu vào}
+\label{sec:general}
+Bảng~\ref{tab:sets3} so sánh F1 trên tập kiểm tra khi các mô hình sử dụng ba bộ đặc trưng có mức thông tin khác nhau.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{F1 trên tập kiểm tra theo ba bộ đặc trưng (ngưỡng 0,5)}\label{tab:sets3}
+\begin{tabular}{|L{3.605cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Mô hình}} & \multicolumn{3}{c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\cline{2-4}\cline{5-7}
+ & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\textbf{Đầy đủ} & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\arraybackslash\textbf{Đầy đủ}\\\hline
+Logistic Regression & 0,7176 & 0,7913 & 0,9933 & 0,5014 & 0,6020 & 0,9812\\\hline
+Random Forest & 0,7349 & 0,7985 & 0,9948 & 0,4934 & 0,7567 & 0,9886\\\hline
+XGBoost & 0,7420 & 0,8033 & 0,9947 & 0,5123 & 0,7489 & 0,9863\\\hline
+Linear SVM & 0,8029 & 0,8626 & 0,9973 & 0,6275 & \textbf{0,9084} & 0,9954\\\hline
+Complement NB & 0,6761 & 0,7566 & 0,9290 & 0,5239 & 0,6673 & 0,9552\\\hline
+Stacking & \textbf{0,8235} & \textbf{0,8689} & \textbf{0,9977} & \textbf{0,6379} & 0,8769 & \textbf{0,9955}\\\hline
+Decision Stump & 0,6456 & 0,6354 & 0,7483 & 0,3472 & 0,4586 & 0,9772\\\hline
+\end{tabular}
+\Tnote{Số in đậm là giá trị cao nhất trong cột.}
+\end{table}
+
+Trên bộ đầy đủ, F1 của mô hình cuối cùng đạt 0,9977 đối với PhiUSIIL và 0,9954 đối với Mendeley. Đáng chú ý, trên Mendeley, Decision Stump chỉ dựa vào một đặc trưng là việc sử dụng \textit{https} đã đạt F1 0,9772. Kết quả này cho thấy điểm số trên bộ đầy đủ chịu ảnh hưởng lớn của thiên lệch do cách thu thập dữ liệu và không được sử dụng làm căn cứ đánh giá năng lực của mô hình.
+
+Khi loại bỏ giao thức, tiền tố \textit{www.} và dấu / ở cuối, F1 của mô hình cuối cùng giảm còn 0,8689 và 0,9084. Khi chỉ sử dụng tên máy chủ, F1 tiếp tục giảm còn 0,8235 và 0,6275. Mức giảm lớn trên Mendeley cho thấy đường dẫn của URL chứa nhiều thông tin phân biệt, trong đó một phần có thể là tín hiệu phishing thực sự, một phần có thể phản ánh khác biệt giữa các nguồn thu thập. Bộ tên máy chủ ít chịu ảnh hưởng của thiên lệch nhất, vì vậy kết quả trên bộ này được sử dụng làm căn cứ đánh giá chính.
+
+\section{Kiểm định chéo, quá khớp và chọn ngưỡng}
+\label{sec:val}
+Bảng~\ref{tab:val} trình bày F1 của các mô hình trên tập kiểm định. Do mô hình cấp hai của Stacking được huấn luyện trên chính tập kiểm định, F1 của Stacking được tính trên xác suất ngoài phần huấn luyện để tránh đánh giá cao hơn thực tế.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{F1 trên tập kiểm định với ngưỡng 0,5}\label{tab:val}
+\begin{tabular}{|L{3.605cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Mô hình}} & \multicolumn{3}{c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\cline{2-4}\cline{5-7}
+ & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\textbf{Đầy đủ} & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\arraybackslash\textbf{Đầy đủ}\\\hline
+Logistic Regression & 0,7052 & 0,7866 & 0,9943 & 0,4966 & 0,6238 & 0,9793\\\hline
+Random Forest & 0,7373 & 0,7968 & 0,9953 & 0,5186 & 0,7820 & 0,9882\\\hline
+XGBoost & 0,7438 & 0,8014 & 0,9954 & 0,5320 & 0,7746 & 0,9863\\\hline
+Linear SVM & 0,8155 & 0,8609 & 0,9982 & 0,6626 & 0,9231 & 0,9956\\\hline
+Complement NB & 0,6473 & 0,7290 & 0,9208 & 0,5340 & 0,7551 & 0,9550\\\hline
+Stacking & \textbf{0,8327} & \textbf{0,8696} & \textbf{0,9984} & \textbf{0,6859} & \textbf{0,9271} & \textbf{0,9957}\\\hline
+Decision Stump & 0,6320 & 0,6236 & 0,7303 & 0,3851 & 0,4832 & 0,9800\\\hline
+\end{tabular}
+\Tnote{Stacking: F1 tính trên xác suất ngoài phần huấn luyện. Số in đậm là giá trị cao nhất trong cột.}
+\end{table}
+
+Stacking đạt F1 cao nhất ở cả sáu trường hợp, tiếp theo là Linear SVM. Thứ hạng này được kiểm tra lại bằng kiểm định chéo trên tập huấn luyện.
+
+\subsection{Kiểm định chéo 5 fold theo tên miền}
+\label{sec:cv}
+Tập huấn luyện được chia thành năm phần (fold) theo tên miền. Trong mỗi lượt, ba phần được dùng để huấn luyện các mô hình, một phần để huấn luyện mô hình cấp hai của Stacking và một phần để đánh giá. Kết quả được trình bày trong Bảng~\ref{tab:cv}.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{F1 qua kiểm định chéo 5 phần (trung bình ± độ lệch chuẩn)}\label{tab:cv}
+\begin{tabular}{|L{3.605cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|C{1.961cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Mô hình}} & \multicolumn{3}{c|}{\textbf{PhiUSIIL}} & \multicolumn{3}{c|}{\textbf{Mendeley}}\\\cline{2-4}\cline{5-7}
+ & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\textbf{Đầy đủ} & \centering\textbf{Tên máy chủ} & \centering\textbf{Không giao thức} & \centering\arraybackslash\textbf{Đầy đủ}\\\hline
+Logistic Regression & 0,7207\linebreak ±\,0,0343 & 0,7911\linebreak ±\,0,0382 & 0,9935\linebreak ±\,0,0012 & 0,5231\linebreak ±\,0,0192 & 0,5849\linebreak ±\,0,0322 & 0,9678\linebreak ±\,0,0120\\\hline
+Random Forest & 0,7366\linebreak ±\,0,0243 & 0,7998\linebreak ±\,0,0361 & 0,9946\linebreak ±\,0,0009 & 0,4860\linebreak ±\,0,0373 & 0,7544\linebreak ±\,0,0099 & 0,9761\linebreak ±\,0,0136\\\hline
+XGBoost & 0,7467\linebreak ±\,0,0272 & 0,8045\linebreak ±\,0,0355 & 0,9946\linebreak ±\,0,0008 & 0,5417\linebreak ±\,0,0261 & 0,7202\linebreak ±\,0,0293 & 0,9665\linebreak ±\,0,0189\\\hline
+Linear SVM & 0,8100\linebreak ±\,0,0174 & 0,8610\linebreak ±\,0,0267 & 0,9973\linebreak ±\,0,0008 & \textbf{0,6349}\linebreak ±\,0,0387 & \textbf{0,8823}\linebreak ±\,0,0493 & \textbf{0,9951}\linebreak ±\,0,0011\\\hline
+Complement NB & 0,6919\linebreak ±\,0,0551 & 0,7508\linebreak ±\,0,0535 & 0,9202\linebreak ±\,0,0298 & 0,5125\linebreak ±\,0,0448 & 0,7013\linebreak ±\,0,0545 & 0,9229\linebreak ±\,0,0558\\\hline
+Stacking & \textbf{0,8305}\linebreak ±\,0,0293 & \textbf{0,8682}\linebreak ±\,0,0223 & \textbf{0,9978}\linebreak ±\,0,0005 & 0,6259\linebreak ±\,0,0685 & 0,8761\linebreak ±\,0,0644 & 0,9950\linebreak ±\,0,0007\\\hline
+Decision Stump & 0,6428\linebreak ±\,0,0418 & 0,6486\linebreak ±\,0,0627 & 0,7440\linebreak ±\,0,0400 & 0,3666\linebreak ±\,0,0170 & 0,4786\linebreak ±\,0,0260 & 0,9635\linebreak ±\,0,0128\\\hline
+\end{tabular}
+\Tnote{Số in đậm là giá trị trung bình cao nhất trong cột.}
+\end{table}
+
+Stacking có F1 trung bình cao nhất trên PhiUSIIL, còn Linear SVM có F1 trung bình cao nhất trên Mendeley. Chênh lệch giữa hai mô hình không vượt quá độ lệch chuẩn giữa các phần ở cả sáu trường hợp, do đó hai mô hình có chất lượng gần tương đương. Độ lệch chuẩn của hai mô hình này trên Mendeley lớn hơn trên PhiUSIIL, cho thấy kết quả trên Mendeley phụ thuộc nhiều hơn vào nhóm tên miền được dùng để đánh giá.
+
+\subsection{Phân tích quá khớp}
+\label{sec:overfit}
+Mức độ quá khớp được đánh giá qua chênh lệch F1 giữa phần huấn luyện và phần kiểm định trong kiểm định chéo (Bảng~\ref{tab:fit}). Theo ngưỡng kinh nghiệm được sử dụng trong thực nghiệm, chênh lệch trên 0,05 là dấu hiệu quá khớp và F1 kiểm định dưới 0,70 là dấu hiệu chưa khớp. Hình~\ref{fig:fit} trình bày F1 trên phần huấn luyện (Train) và phần kiểm định (CV) của tám mô hình.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{2.6pt}
+\caption{Chênh lệch giữa F1 huấn luyện và F1 kiểm định, bộ tên máy chủ}\label{tab:fit}
+\begin{tabular}{|L{2.718cm}|C{1.235cm}|C{1.235cm}|C{1.235cm}|C{1.927cm}|C{1.235cm}|C{1.235cm}|C{1.235cm}|C{3.113cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Mô hình}} & \multicolumn{4}{c|}{\textbf{PhiUSIIL}} & \multicolumn{4}{c|}{\textbf{Mendeley}}\\\cline{2-5}\cline{6-9}
+ & \centering\textbf{Huấn luyện} & \centering\textbf{Kiểm định} & \centering\textbf{Chênh lệch} & \centering\textbf{Nhận định} & \centering\textbf{Huấn luyện} & \centering\textbf{Kiểm định} & \centering\textbf{Chênh lệch} & \centering\arraybackslash\textbf{Nhận định}\\\hline
+LR & 0,7249 & 0,7207 & 0,0042 & Cân bằng & 0,5260 & 0,5231 & 0,0029 & Chưa khớp\\\hline
+Random Forest & 0,7904 & 0,7366 & 0,0539 & Quá khớp & 0,6466 & 0,4860 & 0,1606 & Quá khớp, F1 thấp\\\hline
+XGBoost & 0,7735 & 0,7467 & 0,0269 & Cân bằng & 0,6088 & 0,5417 & 0,0671 & Quá khớp, F1 thấp\\\hline
+Linear SVM & 0,9511 & 0,8100 & 0,1411 & Quá khớp & 0,9485 & 0,6349 & 0,3137 & Quá khớp, F1 thấp\\\hline
+Complement NB & 0,7121 & 0,6919 & 0,0202 & Chưa khớp & 0,5972 & 0,5125 & 0,0847 & Quá khớp, F1 thấp\\\hline
+Stacking & 0,8322 & 0,8305 & 0,0016 & Cân bằng & 0,6508 & 0,6259 & 0,0249 & Chưa khớp\\\hline
+\end{tabular}
+\Tnote{Với Stacking, F1 huấn luyện được tính trên phần dữ liệu dùng để huấn luyện mô hình kết hợp.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.25cm}}c@{}}
+\includegraphics[width=7.5cm]{f1_huan_luyen_kiem_dinh_phi.png} & \includegraphics[width=7.5cm]{f1_huan_luyen_kiem_dinh_men.png}\\
+\figlab{(a) PhiUSIIL} & \figlab{(b) Mendeley}
+\end{tabular}
+\caption{F1 huấn luyện và F1 kiểm định của các mô hình, bộ tên máy chủ}
+\label{fig:fit}
+\end{figure}
+
+Linear SVM có chênh lệch lớn nhất, 0,1411 trên PhiUSIIL và 0,3137 trên Mendeley, phù hợp với số chiều rất lớn của biểu diễn n-gram. Tuy vậy, F1 kiểm định của mô hình này vẫn cao hơn các mô hình sử dụng đặc trưng từ vựng. Trên Mendeley, cả sáu mô hình đều có F1 kiểm định dưới 0,70, cho thấy tên máy chủ chưa cung cấp đủ thông tin để phân biệt hai lớp trên bộ dữ liệu này.
+
+Hình~\ref{fig:curve} trình bày đường cong kiểm định theo hệ số $C$ và đường cong học theo số mẫu huấn luyện của LR trên bộ tên máy chủ.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.25cm}}c@{}}
+\includegraphics[width=7.35cm]{duong_cong_kiem_dinh_phi.png} & \includegraphics[width=7.35cm]{duong_cong_kiem_dinh_men.png}\\
+\figlab{(a) Đường cong kiểm định, PhiUSIIL} & \figlab{(b) Đường cong kiểm định, Mendeley}\\[5pt]
+\includegraphics[width=7.35cm]{duong_cong_hoc_phi.png} & \includegraphics[width=7.35cm]{duong_cong_hoc_men.png}\\
+\figlab{(c) Đường cong học, PhiUSIIL} & \figlab{(d) Đường cong học, Mendeley}
+\end{tabular}
+\caption{Đường cong kiểm định và đường cong học của LR trên bộ tên máy chủ}
+\label{fig:curve}
+\end{figure}
+
+Tại giá trị $C$ được chọn, chênh lệch F1 giữa phần huấn luyện và phần kiểm định là 0,0046 đối với PhiUSIIL và 0,0035 đối với Mendeley, cho thấy LR không quá khớp. Khi số mẫu huấn luyện tăng từ 10\% lên 100\%, F1 kiểm định chỉ tăng từ 0,7206 lên 0,7219 và từ 0,5233 lên 0,5236, do đó việc bổ sung dữ liệu cùng nguồn không cải thiện đáng kể kết quả của mô hình.
+
+\subsection{Lựa chọn ngưỡng quyết định trên tập Validation}
+\label{sec:final}
+Mô hình cuối cùng của mỗi bộ đặc trưng là mô hình có F1 trung bình cao nhất qua kiểm định chéo 5 phần. Ngưỡng quyết định được chọn trên tập kiểm định sao cho F1 lớn nhất. Hai quy tắc này được xác định trước và không sử dụng tập kiểm tra. Theo đó, Stacking được chọn cho PhiUSIIL và Linear SVM được chọn cho Mendeley ở cả ba bộ đặc trưng (Bảng~\ref{tab:final}).
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Mô hình cuối cùng và ngưỡng quyết định của từng bộ đặc trưng}\label{tab:final}
+\begin{tabular}{|L{1.863cm}|L{2.795cm}|L{2.070cm}|C{2.847cm}|L{2.070cm}|C{1.708cm}|C{2.019cm}|}
+\hline
+\centering\textbf{Bộ dữ liệu} & \centering\textbf{Bộ đặc trưng} & \centering\textbf{Mô hình cuối cùng} & \centering\textbf{F1 kiểm định chéo} & \centering\textbf{Mô hình xếp thứ hai} & \centering\textbf{F1 kiểm định chéo} & \centering\arraybackslash\textbf{Ngưỡng quyết định}\\\hline
+\multirow{3}{=}{PhiUSIIL} & Tên máy chủ & \textbf{Stacking} & 0,8305 ± 0,0293 & Linear SVM & 0,8100 & 0,497\\\cline{2-7}
+ & Không giao thức & \textbf{Stacking} & 0,8682 ± 0,0223 & Linear SVM & 0,8610 & 0,568\\\cline{2-7}
+ & Đầy đủ & \textbf{Stacking} & 0,9978 ± 0,0005 & Linear SVM & 0,9973 & 0,379\\\hline
+\multirow{3}{=}{Mendeley} & Tên máy chủ & \textbf{Linear SVM} & 0,6349 ± 0,0387 & Stacking & 0,6259 & 0,313\\\cline{2-7}
+ & Không giao thức & \textbf{Linear SVM} & 0,8823 ± 0,0493 & Stacking & 0,8761 & 0,294\\\cline{2-7}
+ & Đầy đủ & \textbf{Linear SVM} & 0,9951 ± 0,0011 & Stacking & 0,9950 & 0,556\\\hline
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:thr} so sánh kết quả kiểm thử của mô hình cuối cùng tại ngưỡng 0,5 và tại ngưỡng được chọn trên tập kiểm định.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Kết quả của mô hình cuối cùng trên tập kiểm tra với hai ngưỡng quyết định}\label{tab:thr}
+\begin{tabular}{|L{2.326cm}|L{2.672cm}|C{1.485cm}|C{1.603cm}|C{1.366cm}|C{1.366cm}|C{1.366cm}|C{1.366cm}|C{1.366cm}|}
+\hline
+\centering\textbf{Bộ dữ liệu} & \centering\textbf{Bộ đặc trưng} & \centering\textbf{Ngưỡng} & \centering\textbf{Precision} & \centering\textbf{Recall} & \centering\textbf{F1} & \centering\textbf{MCC} & \centering\textbf{FPR} & \centering\arraybackslash\textbf{FNR}\\\hline
+\multirow{4}{=}{PhiUSIIL (Stacking)} & \multirow{2}{=}{Tên máy chủ} & 0,5 & 0,8741 & 0,7785 & 0,8235 & 0,7103 & 0,0820 & 0,2215\\\cline{3-9}
+ &  & 0,497 & 0,8730 & 0,7799 & 0,8238 & 0,7103 & 0,0829 & 0,2201\\\cline{2-9}
+ & \multirow{2}{=}{Không giao thức} & 0,5 & 0,9183 & 0,8246 & 0,8689 & 0,7849 & 0,0536 & 0,1754\\\cline{3-9}
+ &  & 0,568 & 0,9393 & 0,8098 & 0,8698 & 0,7920 & 0,0382 & 0,1902\\\hline
+\multirow{4}{=}{Mendeley (Linear SVM)} & \multirow{2}{=}{Tên máy chủ} & 0,5 & 0,7401 & 0,5447 & 0,6275 & 0,5481 & 0,0565 & 0,4553\\\cline{3-9}
+ &  & 0,313 & 0,5932 & 0,7072 & 0,6452 & 0,5318 & 0,1432 & 0,2928\\\cline{2-9}
+ & \multirow{2}{=}{Không giao thức} & 0,5 & 0,9225 & 0,8948 & 0,9084 & 0,8821 & 0,0222 & 0,1052\\\cline{3-9}
+ &  & 0,294 & 0,8440 & 0,9361 & 0,8877 & 0,8542 & 0,0511 & 0,0639\\\hline
+\end{tabular}
+\end{table}
+
+Trên bộ tên máy chủ của PhiUSIIL, ngưỡng được chọn (0,497) gần với giá trị mặc định nên kết quả hầu như không thay đổi. Trên Mendeley, ngưỡng 0,313 làm Recall tăng từ 0,5447 lên 0,7072 và F1 tăng từ 0,6275 lên 0,6452, đồng thời FPR tăng từ 0,0565 lên 0,1432. Với bộ không giao thức của Mendeley, ngưỡng được chọn làm F1 giảm từ 0,9084 xuống 0,8877, cho thấy ngưỡng tối ưu trên tập kiểm định không bảo đảm tối ưu trên các tên miền mới. Việc lựa chọn ngưỡng do đó cần căn cứ vào chi phí của từng loại lỗi trong ứng dụng cụ thể.
+
+\section{Phân tích độ quan trọng của đặc trưng}
+\label{sec:impall}
+\subsection{Độ quan trọng của đặc trưng từ vựng}
+\label{sec:importance}
+Hình~\ref{fig:imp} trình bày mức độ quan trọng của 10 đặc trưng thuộc bộ tên máy chủ theo ba mô hình: hệ số chuẩn hóa của LR, mức giảm Gini của Random Forest và độ lợi của XGBoost.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.2cm}}c@{}}
+\includegraphics[width=6.9cm]{quan_trong_lr_phi.png} & \includegraphics[width=6.9cm]{quan_trong_lr_men.png}\\
+\figlab{(a) LR, PhiUSIIL} & \figlab{(b) LR, Mendeley}\\[4pt]
+\includegraphics[width=6.9cm]{quan_trong_rf_phi.png} & \includegraphics[width=6.9cm]{quan_trong_rf_men.png}\\
+\figlab{(c) Random Forest, PhiUSIIL} & \figlab{(d) Random Forest, Mendeley}\\[4pt]
+\includegraphics[width=6.9cm]{quan_trong_xgboost_phi.png} & \includegraphics[width=6.9cm]{quan_trong_xgboost_men.png}\\
+\figlab{(e) XGBoost, PhiUSIIL} & \figlab{(f) XGBoost, Mendeley}
+\end{tabular}
+\caption{Mức độ quan trọng của đặc trưng trên bộ tên máy chủ theo ba mô hình}
+\label{fig:imp}
+\end{figure}
+
+Độ dài hậu tố tên miền là đặc trưng quan trọng nhất theo Random Forest trên cả hai bộ dữ liệu và theo XGBoost trên Mendeley. Trên PhiUSIIL, ba đặc trưng đứng đầu theo XGBoost là số dấu chấm, số tên miền con và số chữ số. Đặc trưng địa chỉ IP có mức độ quan trọng thấp nhất trong Random Forest và XGBoost do chỉ xuất hiện ở 0,60\% và 3,80\% URL phishing của hai bộ dữ liệu.
+
+Hệ số của LR cần được diễn giải thận trọng. Số dấu chấm và số tên miền con có hệ số trái dấu trên cả hai bộ dữ liệu, do hai đặc trưng này có tương quan cao và mô hình tuyến tính phân bổ ảnh hưởng giữa chúng. Vì vậy, từng hệ số riêng lẻ không phản ánh trực tiếp tác động của đặc trưng đến nhãn.
+
+\subsection{Vai trò của n-gram ký tự trong mô hình Stacking}
+Bảng~\ref{tab:meta} trình bày trọng số mà mô hình cấp hai của Stacking gán cho bốn mô hình thành phần, trong đó Linear SVM và Complement NB sử dụng n-gram ký tự.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Trọng số của các mô hình thành phần trong Stacking}\label{tab:meta}
+\begin{tabular}{|L{2.566cm}|L{3.207cm}|C{2.352cm}|C{2.352cm}|C{2.352cm}|C{2.352cm}|}
+\hline
+\centering\textbf{Bộ dữ liệu} & \centering\textbf{Bộ đặc trưng} & \centering\textbf{RF} & \centering\textbf{XGBoost} & \centering\textbf{Linear SVM} & \centering\arraybackslash\textbf{Complement NB}\\\hline
+\multirow{3}{=}{PhiUSIIL} & Tên máy chủ & 0,069 & 0,494 & \textbf{0,883} & −0,016\\\cline{2-6}
+ & Không giao thức & 0,025 & 0,498 & \textbf{0,888} & −0,009\\\cline{2-6}
+ & Đầy đủ & 0,440 & −0,103 & \textbf{0,811} & 0,049\\\hline
+\multirow{3}{=}{Mendeley} & Tên máy chủ & 0,236 & 0,051 & \textbf{1,132} & 0,015\\\cline{2-6}
+ & Không giao thức & 0,130 & 0,294 & \textbf{0,985} & 0,012\\\cline{2-6}
+ & Đầy đủ & 0,016 & 0,373 & \textbf{0,753} & 0,024\\\hline
+\end{tabular}
+\Tnote{Số in đậm là trọng số lớn nhất trong hàng.}
+\end{table}
+
+Linear SVM có trọng số lớn nhất trong cả sáu trường hợp, từ 0,753 đến 1,132, trong khi trọng số của Complement NB gần bằng 0. Mô hình kết hợp do đó dựa chủ yếu vào thông tin n-gram ký tự, các mô hình trên đặc trưng từ vựng giữ vai trò bổ sung.
+
+\section{Phân tích lỗi dự đoán}
+\label{sec:errall}
+\subsection{Tỉ lệ báo nhầm và bỏ sót theo nhóm URL}
+\label{sec:errors}
+Trên bộ tên máy chủ với ngưỡng 0,5, mô hình cuối cùng dự đoán sai 4.952 trong số 35.159 URL của PhiUSIIL (14,08\%) và 10.365 trong số 70.309 URL của Mendeley (14,74\%). Hình~\ref{fig:errlen} trình bày tỉ lệ báo nhầm và bỏ sót theo độ dài URL. Bảng~\ref{tab:err} trình bày hai tỉ lệ này theo giao thức, số tên miền con, từ khóa nhạy cảm và hậu tố.
+
+Kết quả phân tích theo nhóm cho thấy ba đặc điểm chính:
+\begin{itemize}
+\item \textbf{Giao thức:} tỉ lệ bỏ sót của nhóm sử dụng \textit{http} cao hơn nhóm sử dụng \textit{https}, với 33,22\% so với 11,30\% trên PhiUSIIL và 45,75\% so với 40,98\% trên Mendeley. Bộ tên máy chủ không chứa giao thức nên mô hình không khai thác được đặc điểm này.
+\item \textbf{Số tên miền con:} tỉ lệ bỏ sót giảm khi số tên miền con tăng, từ 37,93\% xuống 0,85\% trên PhiUSIIL và từ 50,85\% xuống 23,28\% trên Mendeley. URL phishing có cấu trúc tên miền đơn giản là nhóm khó phát hiện nhất.
+\item \textbf{Hậu tố:} hậu tố \textit{ru} có FPR cao (53,85\% và 80,00\%), trong khi \textit{org} và \textit{co.uk} có FNR cao. Mô hình có xu hướng dự đoán theo tỉ lệ phishing của hậu tố trong dữ liệu huấn luyện, là biểu hiện của thiên lệch còn tồn tại ở bộ tên máy chủ.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.2cm}}c@{}}
+\includegraphics[width=7.6cm]{loi_theo_do_dai_phi.png} & \includegraphics[width=7.6cm]{loi_theo_do_dai_men.png}\\
+\figlab{(a) PhiUSIIL} & \figlab{(b) Mendeley}
+\end{tabular}
+\caption{Tỉ lệ báo nhầm và bỏ sót của mô hình cuối cùng theo độ dài URL}
+\label{fig:errlen}
+\end{figure}
+\vspace{5pt}
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{2.6pt}
+\caption{Tỉ lệ báo nhầm và bỏ sót của mô hình cuối cùng theo nhóm URL}\label{tab:err}
+\begin{tabular}{|L{3.997cm}|C{1.384cm}|C{1.537cm}|C{1.332cm}|C{1.332cm}|C{1.384cm}|C{1.537cm}|C{1.332cm}|C{1.332cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Nhóm URL}} & \multicolumn{4}{c|}{\textbf{PhiUSIIL}} & \multicolumn{4}{c|}{\textbf{Mendeley}}\\\cline{2-5}\cline{6-9}
+ & \centering\textbf{Số URL} & \centering\textbf{Phishing (\%)} & \centering\textbf{FPR (\%)} & \centering\textbf{FNR (\%)} & \centering\textbf{Số URL} & \centering\textbf{Phishing (\%)} & \centering\textbf{FPR (\%)} & \centering\arraybackslash\textbf{FNR (\%)}\\\hline
+Giao thức \textit{http} & 7.345 & 100,00 & – & 33,22 & 15.315 & 100,00 & – & 45,75\\\hline
+Giao thức \textit{https} & 27.814 & 26,96 & 8,20 & 11,30 & 54.994 & 1,30 & 5,65 & 40,98\\\hline
+Không có tên miền con & 1.906 & 100,00 & – & 37,93 & 9.315 & 99,50 & 8,51 & 50,85\\\hline
+Một tên miền con & 26.791 & 35,49 & 7,92 & 24,66 & 41.964 & 13,98 & 3,51 & 38,69\\\hline
+Hai tên miền con & 5.142 & 46,03 & 8,25 & 8,87 & 15.738 & 4,95 & 10,74 & 37,10\\\hline
+Từ ba tên miền con & 1.320 & 80,45 & 25,97 & 0,85 & 3.292 & 3,52 & 5,89 & 23,28\\\hline
+Có từ khóa nhạy cảm & 1.033 & 92,84 & 39,19 & 19,08 & 3.515 & 91,01 & 7,91 & 44,30\\\hline
+Không có từ khóa & 34.126 & 40,68 & 8,08 & 22,36 & 66.794 & 19,21 & 5,64 & 45,84\\\hline
+Hậu tố \textit{com} & 14.631 & 29,87 & 6,67 & 47,80 & 51.387 & 15,96 & 5,64 & 63,74\\\hline
+Hậu tố \textit{org} & 2.864 & 11,87 & 1,39 & 40,59 & 4.159 & 14,31 & 2,61 & 88,40\\\hline
+Hậu tố \textit{co.uk} & 583 & 7,20 & 0,92 & 85,71 & 787 & 22,62 & 3,28 & 61,80\\\hline
+Hậu tố \textit{ru} & 326 & 56,13 & 53,85 & 18,03 & 459 & 94,55 & 80,00 & 5,07\\\hline
+\end{tabular}
+\Tnote{Nhóm được xác định trên URL gốc, trong đó tiền tố \textit{www.} được tính là một tên miền con. Dấu “–”: nhóm không có URL hợp pháp.}
+\end{table}
+
+\subsection{Tên miền và URL bị dự đoán sai nhiều nhất}
+Lỗi dự đoán tập trung ở một số tên miền có nhiều URL (Bảng~\ref{tab:errdom}). Trên Mendeley, riêng \textit{yahoo.com} có 719 URL bị báo nhầm, chiếm 23,5\% tổng số trường hợp báo nhầm. Trên PhiUSIIL, 61 trong số 124 URL của \textit{af.mil} bị báo nhầm.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Các tên miền có nhiều URL bị dự đoán sai nhất}\label{tab:errdom}
+\begin{tabular}{|L{3.029cm}|C{1.406cm}|C{1.298cm}|C{1.839cm}|L{3.029cm}|C{1.406cm}|C{1.298cm}|C{1.839cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{PhiUSIIL}} & \multicolumn{4}{c|}{\textbf{Mendeley}}\\\hline
+\centering\textbf{Tên miền} & \centering\textbf{Số URL} & \centering\textbf{Số lỗi} & \centering\textbf{Loại lỗi} & \centering\textbf{Tên miền} & \centering\textbf{Số URL} & \centering\textbf{Số lỗi} & \centering\arraybackslash\textbf{Loại lỗi}\\\hline
+ndnmag.fr & 75 & 75 & Bỏ sót & yahoo.com & 4.232 & 719 & Báo nhầm\\\hline
+af.mil & 124 & 61 & Báo nhầm & turkcebilgi.com & 458 & 458 & Báo nhầm\\\hline
+attemplate.com & 34 & 34 & Bỏ sót & kf25zx.com & 265 & 265 & Bỏ sót\\\hline
+alter-ed.com.ng & 26 & 26 & Bỏ sót & adnxs.com & 254 & 254 & Bỏ sót\\\hline
+fraunhofer.de & 26 & 19 & Báo nhầm & angelfire.com & 250 & 195 & Cả hai\\\hline
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:errurl} liệt kê một số tên máy chủ bị dự đoán sai với độ tin cậy cao nhất. Các trường hợp báo nhầm thường có nhiều tên miền con, chữ số, dấu gạch nối hoặc hậu tố ít phổ biến. Các trường hợp bỏ sót có tên miền tương tự tên miền thông thường, không có biểu hiện bất thường và phần lớn sử dụng hậu tố phổ biến. Đây là giới hạn của phương pháp chỉ dựa trên tên máy chủ, do thông tin trong chuỗi không đủ để phân biệt các trường hợp này.
+
+\begin{table}[htbp]
+\centering\Tfont\setlength{\tabcolsep}{3pt}
+\caption{Một số tên máy chủ bị dự đoán sai với độ tin cậy cao nhất}\label{tab:errurl}
+\begin{tabular}{|L{1.952cm}|L{4.988cm}|C{1.952cm}|L{4.988cm}|C{1.952cm}|}
+\hline
+\multirow{2}{=}[-6.6pt]{\centering\textbf{Loại lỗi}} & \multicolumn{2}{c|}{\textbf{PhiUSIIL}} & \multicolumn{2}{c|}{\textbf{Mendeley}}\\\cline{2-3}\cline{4-5}
+ & \centering\textbf{Tên máy chủ} & \centering\textbf{Xác suất phishing} & \centering\textbf{Tên máy chủ} & \centering\arraybackslash\textbf{Xác suất phishing}\\\hline
+\multirow{4}{=}{Báo nhầm} & 163atkw.ang.af.mil & 0,9924 & dev.wiezoekje.net & 0,9589\\\cline{2-5}
+ & groupe-2v-services.com & 0,9896 & alaa.se & 0,9551\\\cline{2-5}
+ & tdhl.cc & 0,9867 & xjadlfjgthx.gqitalia.it & 0,9528\\\cline{2-5}
+ & dns.business & 0,9861 & au.rozee.pk & 0,9509\\\hline
+\multirow{4}{=}{Bỏ sót} & toyostone.co.jp & 0,0083 & depressionforums.org & 0,0025\\\cline{2-5}
+ & ods.org & 0,0092 & mineralhound.com & 0,0068\\\cline{2-5}
+ & marilamoda.it & 0,0097 & bradbeckstead.com & 0,0073\\\cline{2-5}
+ & vistavineyard.co.uk & 0,0105 & celebrityhairmelbourne.com & 0,0093\\\hline
+\end{tabular}
+\end{table}
+
+\section{Chương trình kiểm tra URL minh họa và kết quả chạy}
+\label{sec:demo}
+\subsection{Kiểm tra với hai URL ví dụ}
+Chương trình kiểm tra URL (Mục~\ref{sec:program}) được chạy với hai URL ví dụ trên cả hai mô hình. Địa chỉ \textit{wikipedia.org} có xác suất phishing 0,0506 theo mô hình PhiUSIIL và 0,0069 theo mô hình Mendeley, được gán nhãn hợp pháp. Một URL mô phỏng trang giả mạo PayPal có xác suất 1,0000 và 0,9759, được gán nhãn phishing.
+
+\subsection{Kiểm tra với URL ngẫu nhiên từ tập Test}
+Bảng~\ref{tab:rand} trình bày kết quả dự đoán đối với 10 URL của mỗi bộ dữ liệu, gồm năm URL hợp pháp và năm URL phishing được chọn ngẫu nhiên từ tập kiểm tra.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Kết quả dự đoán trên các URL chọn ngẫu nhiên từ tập kiểm tra}\label{tab:rand}
+\begin{tabular}{|L{1.889cm}|L{6.087cm}|C{2.728cm}|C{2.466cm}|C{2.309cm}|}
+\hline
+\centering\textbf{Bộ dữ liệu} & \centering\textbf{Tên máy chủ} & \centering\textbf{Xác suất phishing} & \centering\textbf{Nhãn dự đoán} & \centering\arraybackslash\textbf{Nhãn thực tế}\\\hline
+\multirow{10}{=}{PhiUSIIL} & deremahelp.com & 0,3924 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & turunputkimies.fi & 0,2442 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & edgetech.com & 0,4379 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & 2spi.com & 0,7640 & \textbf{Phishing} & Hợp pháp\\\cline{2-5}
+ & moomoo.io & 0,3392 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & designplace.org & 0,0357 & \textbf{Hợp pháp} & Phishing\\\cline{2-5}
+ & pilogerweacou.logpiwrmfun.repl.co & 0,9993 & Phishing & Phishing\\\cline{2-5}
+ & is-a-musician.com & 0,9757 & Phishing & Phishing\\\cline{2-5}
+ & watsapp.duckdns.org & 0,9955 & Phishing & Phishing\\\cline{2-5}
+ & cacla2006.org & 0,3980 & \textbf{Hợp pháp} & Phishing\\\hline
+\multirow{10}{=}{Mendeley} & 1911encyclopedia.org & 0,0114 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & burketexas.com & 0,1007 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & perfectpeople.net & 0,1591 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & commons.wikimedia.org & 0,0545 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & spoke.com & 0,1439 & Hợp pháp & Hợp pháp\\\cline{2-5}
+ & teothemes.com & 0,1835 & \textbf{Hợp pháp} & Phishing\\\cline{2-5}
+ & celinadelgado.com & 0,6266 & Phishing & Phishing\\\cline{2-5}
+ & daostack.onuniverse.com & 0,2280 & \textbf{Hợp pháp} & Phishing\\\cline{2-5}
+ & 6i3cb6owitcouepv.paybrakepoint.com & 0,6530 & Phishing & Phishing\\\cline{2-5}
+ & cfandfibroliving.com & 0,3811 & Phishing & Phishing\\\hline
+\end{tabular}
+\Tnote{Chữ in đậm là trường hợp dự đoán sai.}
+\end{table}
+
+Mô hình dự đoán đúng 7 trong 10 URL của PhiUSIIL và 8 trong 10 URL của Mendeley.
+
+\subsection{Bản chạy độc lập và giao diện web}
+Mô hình đã đóng gói được nạp lại trong một tiến trình độc lập, sau đó dự đoán trên 2.000 URL của tập kiểm tra để đối chiếu với kết quả kiểm thử. Kết quả kiểm tra, gồm cả giao diện web và API, được trình bày trong Bảng~\ref{tab:dep}.
+
+\begin{table}[htbp]
+\centering\Tfont
+\caption{Kết quả kiểm tra mô hình triển khai}\label{tab:dep}
+\begin{tabular}{|L{9.963cm}|C{3.057cm}|C{3.057cm}|}
+\hline
+\centering\textbf{Chỉ tiêu} & \centering\textbf{PhiUSIIL} & \centering\arraybackslash\textbf{Mendeley}\\\hline
+Mô hình triển khai & Stacking & Linear SVM\\\hline
+Ngưỡng quyết định & 0,497 & 0,313\\\hline
+Dung lượng mô hình (MB) & 84,0 & 18,2\\\hline
+Chênh lệch xác suất lớn nhất so với kết quả kiểm thử & $4{,}0 \times 10^{-8}$ & 0\\\hline
+Thời gian dự đoán từng URL, trung vị (ms) & 27,1 & 7,1\\\hline
+Thời gian dự đoán từng URL, phân vị 95 (ms) & 30,0 & 7,9\\\hline
+Thời gian dự đoán theo lô, trung bình mỗi URL (ms) & 0,39 & 0,25\\\hline
+Giao diện web và API với yêu cầu hợp lệ & Phản hồi đúng & Phản hồi đúng\\\hline
+API với yêu cầu không hợp lệ & Từ chối & Từ chối\\\hline
+\end{tabular}
+\end{table}
+
+Chênh lệch xác suất không đáng kể cho thấy mô hình triển khai tái lập đúng kết quả của bước kiểm thử. Thời gian dự đoán trung vị là 27,1 ms và 7,1 ms cho mỗi URL, phù hợp với mục đích cảnh báo trước khi tải trang.
+
+\section{Thảo luận và hạn chế}
+\label{sec:limits}
+\textbf{Độ tin cậy của kết quả.} F1 gần bằng 1 trên bộ đầy đủ chịu ảnh hưởng lớn của khác biệt hình thức giữa hai lớp. Kết quả trên bộ tên máy chủ, với F1 0,8235 đối với PhiUSIIL và 0,6275 đối với Mendeley, phản ánh đúng hơn khả năng nhận diện các tên miền mới.
+
+\textbf{Khác biệt giữa hai bộ dữ liệu.} Cùng một quy trình cho kết quả khác nhau đáng kể trên hai bộ dữ liệu; quan hệ giữa đặc trưng và nhãn cũng không đồng nhất. Do đó, mô hình huấn luyện trên một nguồn cần được đánh giá lại trước khi áp dụng cho nguồn khác.
+
+\textbf{Khả năng ứng dụng.} Với Precision 0,8741 và Recall 0,7785 trên PhiUSIIL, mô hình phù hợp làm lớp cảnh báo sớm, kết hợp với danh sách đen và phân tích nội dung trang. Tỉ lệ báo nhầm 8,20\% trên PhiUSIIL và 5,65\% trên Mendeley cho thấy mô hình chưa phù hợp để tự động chặn truy cập.
+
+Đề tài còn bốn hạn chế:
+\begin{itemize}
+\item \textbf{Về dữ liệu:} nhãn được sử dụng theo nguồn công bố và chưa được kiểm tra lại; dữ liệu không có thông tin thời gian nên chưa đánh giá được sự suy giảm của mô hình khi kỹ thuật tấn công thay đổi.
+\item \textbf{Về thiên lệch:} bộ tên máy chủ vẫn còn thiên lệch theo hậu tố tên miền, thể hiện qua tỉ lệ báo nhầm cao ở một số hậu tố.
+\item \textbf{Về thông tin đầu vào:} hệ thống không sử dụng nội dung trang và thông tin đăng ký tên miền nên khó phát hiện URL phishing có tên miền thông thường.
+\item \textbf{Về phạm vi đánh giá:} mỗi mô hình được huấn luyện và kiểm thử trên cùng một bộ dữ liệu, chưa thực hiện đánh giá chéo giữa hai bộ.
+\end{itemize}
+
+\section{Kết luận chương 3}
+Quá trình huấn luyện, kiểm định và kiểm thử được thực hiện theo nguyên tắc tách biệt tên miền và xác định mô hình trước khi sử dụng tập kiểm tra. Stacking được chọn cho PhiUSIIL và Linear SVM được chọn cho Mendeley, đạt F1 lần lượt là 0,8235 và 0,6275 trên bộ tên máy chủ với ngưỡng 0,5. Mô hình triển khai tái lập đúng kết quả kiểm thử. So sánh giữa ba bộ đặc trưng cho thấy điểm số trên toàn bộ URL chịu ảnh hưởng đáng kể của khác biệt hình thức do cách thu thập dữ liệu. Phân tích lỗi xác định hai nhóm URL khó nhận diện là URL phishing có cấu trúc tên miền đơn giản và URL hợp pháp có hậu tố với tỉ lệ phishing cao.
+% ============================ KẾT LUẬN ============================
+\clearpage
+\unnumberedchapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+Đề tài đã xây dựng hệ thống phát hiện URL phishing chỉ dựa trên chuỗi URL theo quy trình chín bước. Quy trình được áp dụng thống nhất cho hai bộ dữ liệu PhiUSIIL và Mendeley, các mô hình được đánh giá trên những tên miền chưa xuất hiện khi huấn luyện.
+
+\mysection{1. Kết quả đạt được}
+\begin{itemize}
+\item \textbf{Về cơ sở lý thuyết:} hệ thống hóa mười một hình thức tấn công phishing, thủ thuật ngụy trang URL, bảy nhóm đặc trưng nhận diện và cơ sở toán học của các thuật toán.
+\item \textbf{Về dữ liệu và đặc trưng:} làm sạch hai bộ dữ liệu, thu được 235.370 và 449.609 URL; xây dựng ba bộ đặc trưng đối chứng và hai phương pháp biểu diễn là đặc trưng từ vựng và n-gram ký tự.
+\item \textbf{Về mô hình:} huấn luyện và so sánh sáu mô hình với hai mô hình cơ sở. Trên bộ tên máy chủ, F1 của LR, Random Forest, XGBoost và Complement NB lần lượt là 0,7176; 0,7349; 0,7420; 0,6761 đối với PhiUSIIL và 0,5014; 0,4934; 0,5123; 0,5239 đối với Mendeley. Mô hình cuối cùng là Stacking với F1 0,8235 trên PhiUSIIL và Linear SVM với F1 0,6275 trên Mendeley.
+\item \textbf{Về khả năng tổng quát hóa:} khi chỉ sử dụng tên máy chủ thay cho toàn bộ URL, F1 của mô hình cuối cùng giảm từ 0,9977 xuống 0,8235 trên PhiUSIIL và từ 0,9954 xuống 0,6275 trên Mendeley, cho thấy điểm số trên toàn bộ URL không phản ánh đầy đủ năng lực của mô hình.
+\item \textbf{Về triển khai:} đóng gói mô hình với giao diện web và API, tái lập đúng kết quả kiểm thử, thời gian dự đoán trung vị 27,1 ms và 7,1 ms cho mỗi URL.
+\end{itemize}
+
+\mysection{2. Hướng phát triển}
+Từ những hạn chế đã nêu ở Mục~\ref{sec:limits}, đề tài có thể được phát triển theo bốn hướng:
+\begin{itemize}
+\item \textbf{Dữ liệu:} thu thập URL hợp pháp và URL phishing theo cùng một quy trình, có ghi nhận thời điểm, để đánh giá mô hình theo thời gian và đánh giá chéo giữa các nguồn.
+\item \textbf{Đặc trưng:} bổ sung tuổi của tên miền, bản ghi DNS, chứng chỉ số và nội dung trang.
+\item \textbf{Mô hình:} thử nghiệm mạng học sâu ở mức ký tự và lựa chọn ngưỡng quyết định theo chi phí của từng loại lỗi.
+\item \textbf{Ứng dụng:} phát triển tiện ích mở rộng cho trình duyệt và cập nhật mô hình định kỳ.
+\end{itemize}
+
+% ============================ TÀI LIỆU THAM KHẢO ============================
+\clearpage
+\unnumberedchapter{TÀI LIỆU THAM KHẢO}
+\vspace{12pt}
+{\setstretch{0.963}\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\bibitem{breiman2001} Leo Breiman (2001), “Random Forests”, \textit{Machine Learning}. Tập 45(1), trang: 5-32.
+\bibitem{chen2016} Tianqi Chen và Carlos Guestrin (2016), “XGBoost: A Scalable Tree Boosting System”, \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}. Trang: 785-794.
+\bibitem{kaitholikkal2024} Jishnu K S Kaitholikkal và Arthi B (2024), “Phishing URL dataset”, \textit{Mendeley Data}. Phiên bản 1, DOI: 10.17632/vfszbj9b36.1, giấy phép CC BY 4.0.
+\bibitem{pedregosa2011} Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort và cộng sự (2011), “Scikit-learn: Machine Learning in Python”, \textit{Journal of Machine Learning Research}. Tập 12, trang: 2825-2830.
+\bibitem{prasad2024} Arvind Prasad và Shalini Chandra (2024), “PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning”, \textit{Computers \& Security}. Tập 136, 103545.
+\bibitem{prasaddata} Arvind Prasad và Shalini Chandra (2024), “PhiUSIIL Phishing URL (Website)”, \textit{UCI Machine Learning Repository}. Mã 967, giấy phép CC BY 4.0, \url{https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset}.
+\bibitem{quy} Trần Quang Quý, “Bài giảng Học máy (Bài 1 - Bài 8)”, \textit{Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên}.
+\bibitem{rennie2003} Jason D. M. Rennie, Lawrence Shih, Jaime Teevan và David R. Karger (2003), “Tackling the Poor Assumptions of Naive Bayes Text Classifiers”, \textit{Proceedings of the 20th International Conference on Machine Learning}. Trang: 616-623.
+\bibitem{sahoo2017} Doyen Sahoo, Chenghao Liu và Steven C. H. Hoi (2017), “Malicious URL Detection using Machine Learning: A Survey”, \textit{arXiv}. 1701.07179.
+\bibitem{saito2015} Takaya Saito và Marc Rehmsmeier (2015), “The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets”, \textit{PLoS ONE}. Tập 10(3), e0118432.
+\bibitem{wolpert1992} David H. Wolpert (1992), “Stacked generalization”, \textit{Neural Networks}. Tập 5(2), trang: 241-259.
+\end{thebibliography}}
+
+% ============================ PHỤ LỤC ============================
+\vspace{0.9cm}
+\phantomsection\addcontentsline{toc}{chapter}{PHỤ LỤC}
+{\centering\bfseries\fontsize{14}{21}\selectfont PHỤ LỤC\par}
+\vspace{2pt}
+Mã nguồn thực nghiệm và báo cáo của đề tài được lưu trữ trên GitHub tại địa chỉ:
+\begin{center}
+\href{https://github.com/lienpham111/phat-hien-url-phishing}{\textcolor{cblue!75!black}{https://github.com/lienpham111/phat-hien-url-phishing}}
+\end{center}
+
+Nội dung lưu trữ gồm:
+\begin{itemize}
+\item Hai notebook thực nghiệm trên bộ PhiUSIIL và bộ Mendeley, kèm kết quả chạy.
+\item Mã nguồn LaTeX, hình ảnh và bản PDF của báo cáo.
+\item Tài liệu giới thiệu, danh sách thư viện và hướng dẫn chạy lại thực nghiệm.
+\end{itemize}
+\end{document}
