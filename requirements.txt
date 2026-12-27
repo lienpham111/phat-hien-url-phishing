@@ -1,0 +1,14 @@
+# Phiên bản thư viện in ra khi chạy notebook trên Kaggle (Python 3.13).
+numpy==2.1.3
+scipy==1.16.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+torch==2.11.0
+joblib==1.6.0
+tldextract==5.4.0
+flask==3.1.3
+
+# Đọc dữ liệu, vẽ biểu đồ và mở notebook.
+pandas
+matplotlib
+jupyterlab
