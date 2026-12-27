@@ -1,0 +1,21 @@
+# Tệp sinh ra khi biên dịch LaTeX
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.xdv
+
+# Python, Jupyter
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+
+# Dữ liệu và mô hình tải về riêng, không đưa lên kho
+*.csv
+*.joblib
+deployment.zip
