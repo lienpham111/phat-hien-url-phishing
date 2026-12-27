@@ -292,7 +292,7 @@ Nhóm cũng xin gửi lời cảm ơn tới Ban Giám hiệu nhà trường cùn
 \textbf{STT} & \centering\textbf{Họ và tên} & \centering\textbf{Nhiệm vụ phụ trách} & \textbf{Hoàn thành}\\\hline
 1 & \svAten & Lập kế hoạch và thiết kế quy trình thực hiện đề tài\newline Xây dựng bộ đặc điểm nhận dạng URL, chia dữ liệu\newline Xây dựng mô hình kết hợp từ các mô hình của nhóm\newline Đánh giá khả năng nhận diện các trang web mới & 100\%\\\hline
 2 & \svBten & Nghiên cứu các hình thức lừa đảo trực tuyến\newline Thu thập, làm sạch và thống kê dữ liệu\newline Huấn luyện và so sánh ba mô hình học máy\newline Phân tích đặc điểm quan trọng của URL lừa đảo & 100\%\\\hline
-3 & \svCten & Xử lý chuỗi ký tự của URL làm dữ liệu đầu vào\newline Huấn luyện các mô hình học máy còn lại\newline Kiểm tra độ ổn định và phân tích các lỗi dự đoán\newline Xây dựng và chạy thử chương trình kiểm tra URL & 100\%\\\hline
+3 & \svCten & Xử lý chuỗi ký tự của URL làm dữ liệu đầu vào\newline Huấn luyện các mô hình học máy còn lại\newline Kiểm tra độ ổn định và phân tích các lỗi dự đoán\newline Chạy thử mô hình và ghi nhận kết quả trên từng URL & 100\%\\\hline
 \end{tabular}\par}
 
 % ============================ MỤC LỤC ============================
@@ -317,29 +317,28 @@ Nhóm cũng xin gửi lời cảm ơn tới Ban Giám hiệu nhà trường cùn
 \hline
 \textbf{STT} & \textbf{Viết tắt} & \centering\arraybackslash\textbf{Ý nghĩa đầy đủ}\\\hline
 1 & AP & Average Precision – Độ chính xác trung bình (diện tích dưới đường Precision–Recall)\\\hline
-2 & API & Application Programming Interface – Giao diện lập trình ứng dụng\\\hline
-3 & AUC & Area Under the Curve – Diện tích dưới đường cong\\\hline
-4 & BEC & Business Email Compromise – Giả mạo thư điện tử doanh nghiệp\\\hline
-5 & CV & Cross-Validation – Kiểm định chéo\\\hline
-6 & DNS & Domain Name System – Hệ thống tên miền\\\hline
-7 & FN / FP & False Negative / False Positive – Âm tính giả / Dương tính giả\\\hline
-8 & FNR / FPR & False Negative Rate / False Positive Rate – Tỉ lệ bỏ sót / Tỉ lệ báo nhầm\\\hline
-9 & HTML & HyperText Markup Language – Ngôn ngữ đánh dấu siêu văn bản\\\hline
-10 & HTTPS & Hypertext Transfer Protocol Secure – Giao thức truyền tải siêu văn bản bảo mật\\\hline
-11 & IP & Internet Protocol – Giao thức Internet\\\hline
-12 & LR & Logistic Regression – Hồi quy Logistic\\\hline
-13 & MCC & Matthews Correlation Coefficient – Hệ số tương quan Matthews\\\hline
-14 & ML & Machine Learning – Học máy\\\hline
-15 & NB & Naive Bayes – Bộ phân loại Bayes ngây thơ\\\hline
-16 & OTP & One-Time Password – Mật khẩu dùng một lần\\\hline
-17 & PSL & Public Suffix List – Danh sách hậu tố tên miền công cộng\\\hline
-18 & RF & Random Forest – Rừng ngẫu nhiên\\\hline
-19 & ROC & Receiver Operating Characteristic – Đường cong đặc trưng hoạt động của bộ phân loại\\\hline
-20 & SVM & Support Vector Machine – Máy vector hỗ trợ\\\hline
-21 & TF-IDF & Term Frequency – Inverse Document Frequency – Trọng số tần suất từ và nghịch đảo tần suất văn bản\\\hline
-22 & TN / TP & True Negative / True Positive – Âm tính thật / Dương tính thật\\\hline
-23 & URL & Uniform Resource Locator – Định vị tài nguyên thống nhất\\\hline
-24 & XGBoost & eXtreme Gradient Boosting – Thuật toán tăng cường gradient XGBoost\\\hline
+2 & AUC & Area Under the Curve – Diện tích dưới đường cong\\\hline
+3 & BEC & Business Email Compromise – Giả mạo thư điện tử doanh nghiệp\\\hline
+4 & CV & Cross-Validation – Kiểm định chéo\\\hline
+5 & DNS & Domain Name System – Hệ thống tên miền\\\hline
+6 & FN / FP & False Negative / False Positive – Âm tính giả / Dương tính giả\\\hline
+7 & FNR / FPR & False Negative Rate / False Positive Rate – Tỉ lệ bỏ sót / Tỉ lệ báo nhầm\\\hline
+8 & HTML & HyperText Markup Language – Ngôn ngữ đánh dấu siêu văn bản\\\hline
+9 & HTTPS & Hypertext Transfer Protocol Secure – Giao thức truyền tải siêu văn bản bảo mật\\\hline
+10 & IP & Internet Protocol – Giao thức Internet\\\hline
+11 & LR & Logistic Regression – Hồi quy Logistic\\\hline
+12 & MCC & Matthews Correlation Coefficient – Hệ số tương quan Matthews\\\hline
+13 & ML & Machine Learning – Học máy\\\hline
+14 & NB & Naive Bayes – Bộ phân loại Bayes ngây thơ\\\hline
+15 & OTP & One-Time Password – Mật khẩu dùng một lần\\\hline
+16 & PSL & Public Suffix List – Danh sách hậu tố tên miền công cộng\\\hline
+17 & RF & Random Forest – Rừng ngẫu nhiên\\\hline
+18 & ROC & Receiver Operating Characteristic – Đường cong đặc trưng hoạt động của bộ phân loại\\\hline
+19 & SVM & Support Vector Machine – Máy vector hỗ trợ\\\hline
+20 & TF-IDF & Term Frequency – Inverse Document Frequency – Trọng số tần suất từ và nghịch đảo tần suất văn bản\\\hline
+21 & TN / TP & True Negative / True Positive – Âm tính thật / Dương tính thật\\\hline
+22 & URL & Uniform Resource Locator – Định vị tài nguyên thống nhất\\\hline
+23 & XGBoost & eXtreme Gradient Boosting – Thuật toán tăng cường gradient XGBoost\\\hline
 \end{tabular}\par}
 
 % ============================ MỞ ĐẦU ============================
@@ -355,12 +354,12 @@ Tuy nhiên, kết quả cao trên các bộ dữ liệu công khai chưa chắc 
 Về thực tiễn, kết quả của đề tài là cơ sở để xây dựng lớp cảnh báo sớm cho người dùng. Về khoa học, đề tài làm rõ ảnh hưởng của cách thu thập dữ liệu đến kết quả đánh giá mô hình.
 
 \mysection{2. Mục tiêu và nhiệm vụ}
-Mục tiêu của đề tài \textit{“Phát hiện URL lừa đảo (phishing)”} là xây dựng, đánh giá và triển khai một hệ thống nhận diện URL phishing chỉ dựa trên chuỗi URL. Đề tài thực hiện bốn nhiệm vụ:
+Mục tiêu của đề tài \textit{“Phát hiện URL lừa đảo (phishing)”} là xây dựng và đánh giá một hệ thống nhận diện URL phishing chỉ dựa trên chuỗi URL. Đề tài thực hiện bốn nhiệm vụ:
 \begin{enumerate}[label=\arabic*.]
 \item Nghiên cứu các hình thức tấn công lừa đảo trực tuyến và các nhóm đặc trưng của URL, gồm độ dài, ký tự đặc biệt, tên miền con, địa chỉ IP và từ khóa nhạy cảm;
 \item Chuẩn bị dữ liệu từ bộ PhiUSIIL Phishing URL (UCI) và một tập URL lành tính, độc hại công khai (Mendeley); xây dựng đặc trưng từ vựng và đặc trưng \mbox{n-gram} ký tự;
 \item Huấn luyện và so sánh các thuật toán Logistic Regression, Random Forest, XGBoost và Naive Bayes, bổ sung Linear SVM, Stacking và hai mô hình cơ sở để đối chiếu; đánh giá khả năng tổng quát hóa với các tên miền chưa có trong tập huấn luyện;
-\item Đánh giá mô hình bằng Precision, Recall, F1 và \mbox{ROC-AUC}; phân tích các đặc trưng quan trọng và triển khai mô hình kiểm tra URL.
+\item Đánh giá mô hình bằng Precision, Recall, F1 và \mbox{ROC-AUC}; phân tích các đặc trưng quan trọng và kiểm tra kết quả dự đoán trên từng URL.
 \end{enumerate}
 
 \mysection{3. Đối tượng và phạm vi nghiên cứu}
@@ -378,8 +377,8 @@ Mục tiêu của đề tài \textit{“Phát hiện URL lừa đảo (phishing)
 Nội dung chính của báo cáo được trình bày trong ba chương:
 \begin{itemize}
 \item \textbf{Chương 1} trình bày tổng quan về tấn công phishing, cấu trúc URL, hai bộ dữ liệu, cơ sở lý thuyết của các thuật toán học máy và các chỉ số đánh giá.
-\item \textbf{Chương 2} phát biểu bài toán, trình bày kiến trúc hệ thống, cách chuẩn bị dữ liệu, xây dựng đặc trưng, cấu hình mô hình và thiết kế chương trình kiểm tra URL.
-\item \textbf{Chương 3} trình bày quy trình thực nghiệm, phân tích dữ liệu, kết quả kiểm thử và kiểm định của các mô hình, phân tích lỗi và kết quả chạy chương trình kiểm tra URL.
+\item \textbf{Chương 2} phát biểu bài toán, trình bày kiến trúc hệ thống, cách chuẩn bị dữ liệu, xây dựng đặc trưng, cấu hình mô hình và quy trình dự đoán một URL.
+\item \textbf{Chương 3} trình bày quy trình thực nghiệm, phân tích dữ liệu, kết quả kiểm thử và kiểm định của các mô hình, phân tích lỗi và kết quả dự đoán trên từng URL.
 \end{itemize}
 
 % ============================ CHƯƠNG 1 ============================
@@ -696,9 +695,9 @@ Hệ thống gồm hai luồng xử lý dùng chung bước trích xuất đặc
 \node[box=cblue,minimum width=2.95cm] (t2) at (4.665,0) {\bx{Chuẩn bị dữ liệu}{Làm sạch, chia theo\\tên miền đăng ký}{cblue!85!black}};
 \node[box=corange] (t4) at (11.67,0) {\bx{Huấn luyện mô hình}{LR, RF, XGBoost, SVM,\\NB, Stacking}{corange!80!black}};
 \node[box=corange,minimum width=3.3cm] (t5) at (15.31,0) {\bx{Kiểm định, kiểm thử}{Chọn mô hình cuối cùng,\\ngưỡng quyết định}{corange!80!black}};
-\node[box=cgreen,minimum width=2.8cm] (p1) at (1.4,-3) {\bx{URL cần kiểm tra}{Chuỗi URL do\\người dùng nhập}{cgreen!90!black}};
+\node[box=cgreen,minimum width=2.8cm] (p1) at (1.4,-3) {\bx{URL cần kiểm tra}{Chuỗi URL\\chưa biết nhãn}{cgreen!90!black}};
 \node[box=cgreen,minimum width=2.95cm] (p2) at (4.665,-3) {\bx{Xử lý URL}{Kiểm tra tính hợp lệ,\\tách tên máy chủ}{cgreen!90!black}};
-\node[box=cgreen] (p4) at (11.67,-3) {\bx{Mô hình triển khai}{Tính xác suất, so sánh\\với ngưỡng}{cgreen!90!black}};
+\node[box=cgreen] (p4) at (11.67,-3) {\bx{Mô hình cuối cùng}{Tính xác suất, so sánh\\với ngưỡng}{cgreen!90!black}};
 \node[box=cgreen,minimum width=3.3cm] (p5) at (15.31,-3) {\bx{Kết quả}{Xác suất phishing,\\nhãn dự đoán}{cgreen!90!black}};
 \node[box=cviolet,minimum height=4.5cm] (f) at (8.105,-1.5) {};
 \node[font=\sffamily\bfseries\fontsize{8.8}{11}\selectfont,text=cviolet!90!black,align=center] at (8.105,0.36) {Trích xuất đặc trưng};
@@ -942,9 +941,9 @@ Trên PhiUSIIL, Linear SVM đạt F1 cao nhất (0,8413), trong khi Complement N
 
 Do thứ hạng trên mẫu nhỏ chưa ổn định, toàn bộ các thuật toán được tiếp tục huấn luyện trên tập huấn luyện đầy đủ. Mô hình cuối cùng được lựa chọn bằng kiểm định chéo 5 phần (Mục~\ref{sec:cv}).
 
-\section{Thiết kế chương trình kiểm tra URL}
+\section{Quy trình dự đoán một URL}
 \label{sec:program}
-Chương trình kiểm tra URL được xây dựng từ mô hình cuối cùng của bộ tên máy chủ trên mỗi bộ dữ liệu. Mô hình được đóng gói cùng bộ trích xuất đặc trưng và ngưỡng quyết định đã chọn, có thể hoạt động độc lập với môi trường huấn luyện. Quá trình dự đoán gồm bốn bước:
+Trên mỗi bộ dữ liệu, mô hình cuối cùng của bộ tên máy chủ được lưu cùng bộ trích xuất đặc trưng và ngưỡng quyết định đã chọn. Mô hình đã lưu được nạp lại để dự đoán trên từng URL mà không cần huấn luyện lại. Quá trình dự đoán gồm bốn bước:
 \begin{enumerate}[label=\arabic*.]
 \item Kiểm tra tính hợp lệ của URL; chuỗi không hợp lệ bị từ chối;
 \item Tách tên máy chủ từ URL;
@@ -952,7 +951,7 @@ Chương trình kiểm tra URL được xây dựng từ mô hình cuối cùng 
 \item So sánh xác suất với ngưỡng quyết định để gán nhãn.
 \end{enumerate}
 
-Người dùng truy cập mô hình qua giao diện web hoặc giao diện lập trình ứng dụng (API). Kết quả chạy chương trình được trình bày ở Mục~\ref{sec:demo}.
+Quá trình này áp dụng giống nhau cho mô hình của hai bộ dữ liệu, trong đó mỗi mô hình có ngưỡng quyết định riêng. Kết quả dự đoán được trình bày ở Mục~\ref{sec:demo}.
 
 % ============================ CHƯƠNG 3 ============================
 \mychapter{PHƯƠNG PHÁP THỬ NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}{PHƯƠNG PHÁP THỬ NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}
@@ -976,7 +975,7 @@ Thử nghiệm có hai mục tiêu: so sánh chất lượng của các mô hìn
 \node[box=corange] (s6) at (0,-2.6) {\bx{6. Model training}{Huấn luyện mô hình}{corange!80!black}};
 \node[box=corange] (s7) at (0,-5.2) {\bx{7. Model validation}{Kiểm định chéo, chọn ngưỡng\\và mô hình cuối cùng}{corange!80!black}};
 \node[box=cgreen] (s8) at (5.1,-5.2) {\bx{8. Model testing}{Kiểm thử trên tên miền mới,\\phân tích lỗi}{cgreen!90!black}};
-\node[box=cgreen] (s9) at (10.2,-5.2) {\bx{9. Model deployment}{Đóng gói, triển khai\\và kiểm tra hoạt động}{cgreen!90!black}};
+\node[box=cgreen] (s9) at (10.2,-5.2) {\bx{9. Model deployment}{Lưu mô hình cuối cùng,\\dự đoán trên từng URL}{cgreen!90!black}};
 \draw[ar] (s1)--(s2); \draw[ar] (s2)--(s3); \draw[ar] (s3)--(s4); \draw[ar] (s4)--(s5); \draw[ar] (s5)--(s6);
 \draw[{Latex[length=2.6mm]}-{Latex[length=2.6mm]},line width=1.1pt,corange!80!black] (s6)--(s7);
 \begin{scope}[on background layer]\node[draw=corange!85!black,dashed,line width=0.9pt,rounded corners=4pt,fit=(s6)(s7),inner sep=6.5pt] (grp) {};\end{scope}
@@ -1000,7 +999,7 @@ Thử nghiệm có hai mục tiêu: so sánh chất lượng của các mô hìn
 6 & Model training & Huấn luyện các mô hình, chọn siêu tham số & Các mô hình đã huấn luyện & \ref{sec:models}\\\hline
 7 & Model validation & Kiểm định chéo, đánh giá quá khớp, chọn ngưỡng quyết định & Mô hình cuối cùng & \ref{sec:val}\\\hline
 8 & Model testing & Đánh giá trên tập kiểm tra, so sánh, phân tích lỗi & Kết quả đánh giá & \ref{sec:test}, \ref{sec:impall}\\\hline
-9 & Model deployment & Đóng gói mô hình và kiểm tra hoạt động & Mô hình triển khai & \ref{sec:program}, \ref{sec:demo}\\\hline
+9 & Model deployment & Lưu mô hình cuối cùng và dự đoán trên từng URL & Kết quả dự đoán & \ref{sec:program}, \ref{sec:demo}\\\hline
 \end{tabular}
 \end{table}
 
@@ -1504,10 +1503,10 @@ Bảng~\ref{tab:errurl} liệt kê một số tên máy chủ bị dự đoán s
 \end{tabular}
 \end{table}
 
-\section{Chương trình kiểm tra URL minh họa và kết quả chạy}
+\section{Kết quả dự đoán trên từng URL}
 \label{sec:demo}
 \subsection{Kiểm tra với hai URL ví dụ}
-Chương trình kiểm tra URL (Mục~\ref{sec:program}) được chạy với hai URL ví dụ trên cả hai mô hình. Địa chỉ \textit{wikipedia.org} có xác suất phishing 0,0506 theo mô hình PhiUSIIL và 0,0069 theo mô hình Mendeley, được gán nhãn hợp pháp. Một URL mô phỏng trang giả mạo PayPal có xác suất 1,0000 và 0,9759, được gán nhãn phishing.
+Hai URL ví dụ được dự đoán bằng cả hai mô hình cuối cùng theo quy trình ở Mục~\ref{sec:program}. Địa chỉ \textit{wikipedia.org} có xác suất phishing 0,0506 theo mô hình PhiUSIIL và 0,0069 theo mô hình Mendeley, được gán nhãn hợp pháp. Một URL mô phỏng trang giả mạo PayPal có xác suất 1,0000 và 0,9759, được gán nhãn phishing.
 
 \subsection{Kiểm tra với URL ngẫu nhiên từ tập Test}
 Bảng~\ref{tab:rand} trình bày kết quả dự đoán đối với 10 URL của mỗi bộ dữ liệu, gồm năm URL hợp pháp và năm URL phishing được chọn ngẫu nhiên từ tập kiểm tra.
@@ -1544,28 +1543,27 @@ Bảng~\ref{tab:rand} trình bày kết quả dự đoán đối với 10 URL c�
 
 Mô hình dự đoán đúng 7 trong 10 URL của PhiUSIIL và 8 trong 10 URL của Mendeley.
 
-\subsection{Bản chạy độc lập và giao diện web}
-Mô hình đã đóng gói được nạp lại trong một tiến trình độc lập, sau đó dự đoán trên 2.000 URL của tập kiểm tra để đối chiếu với kết quả kiểm thử. Kết quả kiểm tra, gồm cả giao diện web và API, được trình bày trong Bảng~\ref{tab:dep}.
+\subsection{Kiểm tra mô hình đã lưu}
+Mô hình đã lưu được nạp lại trong một tiến trình độc lập, sau đó dự đoán trên 2.000 URL của tập kiểm tra để đối chiếu với kết quả kiểm thử. Kết quả kiểm tra của hai mô hình được trình bày trong Bảng~\ref{tab:dep}.
 
 \begin{table}[htbp]
 \centering\Tfont
-\caption{Kết quả kiểm tra mô hình triển khai}\label{tab:dep}
+\caption{Kết quả kiểm tra mô hình đã lưu}\label{tab:dep}
 \begin{tabular}{|L{9.963cm}|C{3.057cm}|C{3.057cm}|}
 \hline
 \centering\textbf{Chỉ tiêu} & \centering\textbf{PhiUSIIL} & \centering\arraybackslash\textbf{Mendeley}\\\hline
-Mô hình triển khai & Stacking & Linear SVM\\\hline
+Mô hình cuối cùng & Stacking & Linear SVM\\\hline
 Ngưỡng quyết định & 0,497 & 0,313\\\hline
 Dung lượng mô hình (MB) & 84,0 & 18,2\\\hline
 Chênh lệch xác suất lớn nhất so với kết quả kiểm thử & $4{,}0 \times 10^{-8}$ & 0\\\hline
 Thời gian dự đoán từng URL, trung vị (ms) & 27,1 & 7,1\\\hline
 Thời gian dự đoán từng URL, phân vị 95 (ms) & 30,0 & 7,9\\\hline
 Thời gian dự đoán theo lô, trung bình mỗi URL (ms) & 0,39 & 0,25\\\hline
-Giao diện web và API với yêu cầu hợp lệ & Phản hồi đúng & Phản hồi đúng\\\hline
-API với yêu cầu không hợp lệ & Từ chối & Từ chối\\\hline
+Dự đoán với chuỗi không phải URL & Từ chối & Từ chối\\\hline
 \end{tabular}
 \end{table}
 
-Chênh lệch xác suất không đáng kể cho thấy mô hình triển khai tái lập đúng kết quả của bước kiểm thử. Thời gian dự đoán trung vị là 27,1 ms và 7,1 ms cho mỗi URL, phù hợp với mục đích cảnh báo trước khi tải trang.
+Chênh lệch xác suất không đáng kể cho thấy mô hình đã lưu tái lập đúng kết quả của bước kiểm thử. Thời gian dự đoán trung vị là 27,1 ms và 7,1 ms cho mỗi URL, phù hợp với mục đích cảnh báo trước khi tải trang.
 
 \section{Thảo luận và hạn chế}
 \label{sec:limits}
@@ -1594,7 +1592,7 @@ Chênh lệch xác suất không đáng kể cho thấy mô hình triển khai t
 \item \textbf{Về dữ liệu và đặc trưng:} làm sạch hai bộ dữ liệu, thu được 235.370 và 449.609 URL; xây dựng ba bộ đặc trưng đối chứng và hai phương pháp biểu diễn là đặc trưng từ vựng và \mbox{n-gram} ký tự.
 \item \textbf{Về mô hình:} huấn luyện và so sánh sáu mô hình với hai mô hình cơ sở. Trên bộ tên máy chủ, F1 của LR, Random Forest, XGBoost và Complement NB lần lượt là 0,7176; 0,7349; 0,7420; 0,6761 đối với PhiUSIIL và 0,5014; 0,4934; 0,5123; 0,5239 đối với Mendeley. Mô hình cuối cùng là Stacking với F1 0,8235 trên PhiUSIIL và Linear SVM với F1 0,6275 trên Mendeley.
 \item \textbf{Về khả năng tổng quát hóa:} khi chỉ sử dụng tên máy chủ thay cho toàn bộ URL, F1 của mô hình cuối cùng giảm từ 0,9977 xuống 0,8235 trên PhiUSIIL và từ 0,9954 xuống 0,6275 trên Mendeley, cho thấy điểm số trên toàn bộ URL không phản ánh đầy đủ năng lực của mô hình.
-\item \textbf{Về triển khai:} đóng gói mô hình với giao diện web và API, tái lập đúng kết quả kiểm thử, thời gian dự đoán trung vị 27,1 ms và 7,1 ms cho mỗi URL.
+\item \textbf{Về dự đoán trên từng URL:} mô hình đã lưu tái lập đúng kết quả kiểm thử, thời gian dự đoán trung vị 27,1 ms và 7,1 ms cho mỗi URL.
 \end{itemize}
 
 \mysection{2. Hướng phát triển}
@@ -1654,7 +1652,7 @@ Phần việc chính của từng thành viên trong quá trình thực hiện �
 \textbf{STT} & \centering\textbf{Họ và tên} & \centering\textbf{Nội dung đóng góp} & \textbf{Hoàn thành}\\\hline
 1 & \svAten & Thiết kế quy trình thực nghiệm và kiến trúc hệ thống\newline Xây dựng ba bộ đặc trưng, chia dữ liệu theo tên miền\newline Huấn luyện mô hình Stacking\newline Đánh giá khả năng nhận diện trên các tên miền mới & 100\%\\\hline
 2 & \svBten & Nghiên cứu hình thức lừa đảo và các nhóm đặc trưng URL\newline Thu thập, làm sạch và thống kê dữ liệu\newline Huấn luyện Logistic Regression, Random Forest, XGBoost\newline Phân tích độ quan trọng của đặc trưng & 100\%\\\hline
-3 & \svCten & Xây dựng đặc trưng n-gram ký tự\newline Huấn luyện Linear SVM, Complement NB và mô hình cơ sở\newline Kiểm định chéo, chọn ngưỡng, phân tích lỗi và vẽ biểu đồ\newline Xây dựng chương trình kiểm tra URL & 100\%\\\hline
+3 & \svCten & Xây dựng đặc trưng n-gram ký tự\newline Huấn luyện Linear SVM, Complement NB và mô hình cơ sở\newline Kiểm định chéo, chọn ngưỡng, phân tích lỗi và vẽ biểu đồ\newline Chạy thử mô hình và ghi nhận kết quả trên từng URL & 100\%\\\hline
 \end{tabular}\par}
 
 \vspace{10pt}
@@ -1673,7 +1671,7 @@ Các công việc chính của nhóm được ghi theo trình tự thực hiện
 \svCten & Huấn luyện Linear SVM, Complement NB và mô hình cơ sở trên hai bộ dữ liệu; kiểm định chéo và chọn ngưỡng quyết định\\\hline
 \svAten & Huấn luyện mô hình Stacking từ các mô hình thành phần trên hai bộ dữ liệu\\\hline
 \svAten & Đánh giá khả năng nhận diện trên các tên miền mới với ba bộ đặc trưng\\\hline
-\svCten & Phân tích lỗi dự đoán, vẽ biểu đồ và xây dựng chương trình kiểm tra URL\\\hline
+\svCten & Phân tích lỗi dự đoán, vẽ biểu đồ và chạy thử mô hình trên từng URL\\\hline
 \svBten & Chạy lại hai notebook theo quy trình chín bước, hoàn thiện báo cáo và đưa mã nguồn, báo cáo lên GitHub\\\hline
 \end{tabular}\par}
 \end{document}
